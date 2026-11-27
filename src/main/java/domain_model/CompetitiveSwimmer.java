@@ -43,6 +43,6 @@ private int trainingResult;
                     disciplinesText.length() - 2,
                     disciplinesText.length());
         }
-        return super.toString() + "Discipliner: " + disciplinesText + "\n";
+        return super.toString() + "Discipliner: " + disciplinesText;
     }
 }
