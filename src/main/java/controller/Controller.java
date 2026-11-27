@@ -2,8 +2,10 @@ package controller;
 
 import domain_model.*;
 
+import java.io.FileNotFoundException;
 import java.time.LocalDate;
 import java.util.ArrayList;
+
 import userinterface.UserInterface;
 
 public class Controller {
@@ -31,11 +33,15 @@ public class Controller {
     }
 
     // Add member()
-    public void addMember(String name, LocalDate dateOfBirth, boolean isActive, boolean isCompetitive, ArrayList<Discipline> disciplines) {
+    public void addMember(String name, LocalDate dateOfBirth, boolean isActive, boolean isCompetitive, ArrayList<Discipline> disciplines) throws FileNotFoundException {
         memberAdministration.addMember(name, dateOfBirth, isActive, isCompetitive, disciplines);
     }
 
     public ArrayList<Member> getMembers() {
         return memberAdministration.getMembers();
+    }
+
+    public void loadMembers() throws FileNotFoundException {
+        memberAdministration.loadMembers();
     }
 }

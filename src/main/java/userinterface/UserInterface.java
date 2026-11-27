@@ -5,6 +5,7 @@ import domain_model.Discipline;
 import domain_model.Member;
 import domain_model.UserRole;
 
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -207,80 +208,82 @@ public class UserInterface {
 
         ArrayList<Discipline> disciplines = new ArrayList<>();
         boolean isCompetitive = false;
-        if (isActive) {boolean validCompetitiveInput = false;
-        while (!validCompetitiveInput) {
-            System.out.println("Er medlemmet konkurrencesvømmer? (ja/nej): ");
-            String competitiveInput = scanner.nextLine().trim();
-            if (competitiveInput.equalsIgnoreCase("ja") || competitiveInput.equalsIgnoreCase("j")) {
-                isCompetitive = true;
-                validCompetitiveInput = true;
-            } else if (competitiveInput.equalsIgnoreCase("nej") || competitiveInput.equalsIgnoreCase("n")) {
-                isCompetitive = false;
-                validCompetitiveInput = true;
-            } else {
-                System.out.println("Ugyldigt svar. skriv ja/j eller nej/n.");}
-            }
-
-        if (isCompetitive) {
-            boolean doneSelecting = false;
-            while (!doneSelecting) {
-                System.out.println("Vælg discipline(r):");
-                System.out.println("1. Butterfly\n" +
-                        "2. Crawl\n" +
-                        "3. Rygcrawl\n" +
-                        "4. Brystsvømning\n" +
-                        "0. Færdig med valg\n" +
-                        "9. Fortryd konkurrencesvømmer\n" +
-                        "Valg: ");
-                int choice = scanner.nextInt();
-                scanner.nextLine();
-
-                switch (choice) {
-                    case 1 -> {
-                        if (!disciplines.contains(Discipline.BUTTERFLY)) {
-                            disciplines.add(Discipline.BUTTERFLY);
-                        } else {
-                            System.out.println("Butterfly er allerede valgt.");
-                        }
-                    }
-                    case 2 -> {
-                        if (!disciplines.contains(Discipline.CRAWL)) {
-                            disciplines.add(Discipline.CRAWL);
-                        } else {
-                            System.out.println("Crawl er allerede valgt.");
-                        }
-                    }
-                    case 3 -> {
-                        if (!disciplines.contains(Discipline.BACKCRAWL)) {
-                            disciplines.add(Discipline.BACKCRAWL);
-                        } else {
-                            System.out.println("Rygcrawl er allerede valgt.");
-                        }
-                    }
-                    case 4 -> {
-                        if (!disciplines.contains(Discipline.CHEST)) {
-                        disciplines.add(Discipline.CHEST);
-                    } else {
-                            System.out.println("Brystsvømning er allerede valgt.");
-                        }
-                    }
-                    case 0 -> {
-                        if (disciplines.isEmpty()) {
-                            System.out.println("Du skal vælge mindst én disciplin.");
-                        } else {
-                            doneSelecting = true;
-                        }
-                    }
-                    case 9 -> {
-                        isCompetitive = false;
-                        disciplines.clear();
-                        doneSelecting = true;
-                        System.out.println("Konkurrencesvømmer-valget er annulleret.");
-                    }
-                    default -> System.out.println("Ugyldigt valg.");
+        if (isActive) {
+            boolean validCompetitiveInput = false;
+            while (!validCompetitiveInput) {
+                System.out.println("Er medlemmet konkurrencesvømmer? (ja/nej): ");
+                String competitiveInput = scanner.nextLine().trim();
+                if (competitiveInput.equalsIgnoreCase("ja") || competitiveInput.equalsIgnoreCase("j")) {
+                    isCompetitive = true;
+                    validCompetitiveInput = true;
+                } else if (competitiveInput.equalsIgnoreCase("nej") || competitiveInput.equalsIgnoreCase("n")) {
+                    isCompetitive = false;
+                    validCompetitiveInput = true;
+                } else {
+                    System.out.println("Ugyldigt svar. skriv ja/j eller nej/n.");
                 }
             }
-        }
+
+            if (isCompetitive) {
+                boolean doneSelecting = false;
+                while (!doneSelecting) {
+                    System.out.println("Vælg discipline(r):");
+                    System.out.println("1. Butterfly\n" +
+                            "2. Crawl\n" +
+                            "3. Rygcrawl\n" +
+                            "4. Brystsvømning\n" +
+                            "0. Færdig med valg\n" +
+                            "9. Fortryd konkurrencesvømmer\n" +
+                            "Valg: ");
+                    int choice = scanner.nextInt();
+                    scanner.nextLine();
+
+                    switch (choice) {
+                        case 1 -> {
+                            if (!disciplines.contains(Discipline.BUTTERFLY)) {
+                                disciplines.add(Discipline.BUTTERFLY);
+                            } else {
+                                System.out.println("Butterfly er allerede valgt.");
+                            }
+                        }
+                        case 2 -> {
+                            if (!disciplines.contains(Discipline.CRAWL)) {
+                                disciplines.add(Discipline.CRAWL);
+                            } else {
+                                System.out.println("Crawl er allerede valgt.");
+                            }
+                        }
+                        case 3 -> {
+                            if (!disciplines.contains(Discipline.BACKCRAWL)) {
+                                disciplines.add(Discipline.BACKCRAWL);
+                            } else {
+                                System.out.println("Rygcrawl er allerede valgt.");
+                            }
+                        }
+                        case 4 -> {
+                            if (!disciplines.contains(Discipline.CHEST)) {
+                                disciplines.add(Discipline.CHEST);
+                            } else {
+                                System.out.println("Brystsvømning er allerede valgt.");
+                            }
+                        }
+                        case 0 -> {
+                            if (disciplines.isEmpty()) {
+                                System.out.println("Du skal vælge mindst én disciplin.");
+                            } else {
+                                doneSelecting = true;
+                            }
+                        }
+                        case 9 -> {
+                            isCompetitive = false;
+                            disciplines.clear();
+                            doneSelecting = true;
+                            System.out.println("Konkurrencesvømmer-valget er annulleret.");
+                        }
+                        default -> System.out.println("Ugyldigt valg.");
+                    }
+                }
+            }
         }
         try {
             controller.addMember(name, dateOfBirth, isActive, isCompetitive, disciplines);
@@ -288,7 +291,9 @@ public class UserInterface {
             // TODO tilføj visning af medlemsID
             // System.out.println("Medlemsnummer: ");
         } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
+            System.out.println("Fejl: " + e.getMessage());
+        } catch (FileNotFoundException e) {
+            System.out.println("Fejl: Medlemmet kunne ikke gemmes.");
         }
     }
 
@@ -302,7 +307,7 @@ public class UserInterface {
         }
         if (members.isEmpty()) {
             System.out.println("Ingen medlemmer oprettet.");
-        }
             System.out.println("--------------------------");
         }
     }
+}

@@ -18,7 +18,7 @@ public class FileHandler {
     // String fileName
     // int skippedLineCount
 
-    private String fileName;
+    private final String fileName;
     private int skippedLineCount;
     private static final String HEADER = "name;dateOfBirth;memberId;isActive;isCompetitive";
 
@@ -143,6 +143,7 @@ public class FileHandler {
             boolean isCompetitive = Boolean.parseBoolean(fields[4]);
 
             return new Member(name, dateOfBirth, memberId, isActive, isCompetitive);
+            // public Member (String name, LocalDate dateOfBirth, int memberId, boolean isActive, boolean isCompetitive, AgeGroup ageGroup) {
 
         } catch (DateTimeException | IllegalArgumentException e) {
             return null;

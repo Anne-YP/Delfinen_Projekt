@@ -1,6 +1,13 @@
 package domain_model;
 
+import datasource.FileHandler;
+
 public class QuotaAdministration {
+    private FileHandler fileHandler;
+
+    public QuotaAdministration (FileHandler filehandler) {
+        this.fileHandler = filehandler;
+    }
 }
 
 /* METODER:

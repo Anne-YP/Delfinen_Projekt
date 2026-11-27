@@ -13,7 +13,7 @@ public class Member {
 
     // AgeGroup - Ved ikke lige hvordan den skal tilkendegives
 
-    public Member (String name, LocalDate dateOfBirth, int memberId, boolean isActive, boolean isCompetitive) {
+    public Member(String name, LocalDate dateOfBirth, int memberId, boolean isActive, boolean isCompetitive) {
         this.name = name;
         this.dateOfBirth = dateOfBirth;
         this.memberId = memberId;
@@ -25,6 +25,7 @@ public class Member {
     public String getName() {
         return name;
     }
+
     public void setName(String name) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Navn må ikke være tom.");
@@ -35,17 +36,19 @@ public class Member {
     public LocalDate getDateOfBirth() {
         return dateOfBirth;
     }
+
     public void setDateOfBirth(LocalDate dateOfBirth) {
         this.dateOfBirth = dateOfBirth;
     }
 
-    public int getMemberId(){
+    public int getMemberId() {
         return memberId;
     }
 
     public boolean isActive() {
         return isActive;
     }
+
     public void setActive(boolean active) {
         isActive = active;
     }
@@ -53,6 +56,7 @@ public class Member {
     public boolean isCompetitive() {
         return isCompetitive;
     }
+
     public void setCompetitive(boolean competitive) {
         isCompetitive = competitive;
     }
@@ -73,14 +77,14 @@ public class Member {
     }
 
     @Override
-    public String toString(){
-        String ActiveMemberText =  isActive ? "Aktiv" : "Passiv";
+    public String toString() {
+        String ActiveMemberText = isActive ? "Aktiv" : "Passiv";
         String CompetitiveMemberText = isCompetitive ? "Ja" : "Nej";
         return "Navn: " + name
                 + "\nFødselsdato: " + dateOfBirth
                 + "\nMedlemsnummer: " + memberId
                 + "\nAktiv/Passiv: " + ActiveMemberText
                 + "\nKonkurrencesvømmer: " + CompetitiveMemberText
-                + "\nHoldtype: " + ageGroup + "\n";
+                + "\nHoldtype: " + ageGroup;
     }
 }

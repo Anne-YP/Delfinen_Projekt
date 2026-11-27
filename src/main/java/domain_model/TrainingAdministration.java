@@ -1,6 +1,13 @@
 package domain_model;
 
+import datasource.FileHandler;
+
 public class TrainingAdministration {
+    private FileHandler fileHandler;
+
+    public TrainingAdministration(FileHandler fileHandler) {
+        this.fileHandler = fileHandler;
+    }
 }
 
 /* METODER:
