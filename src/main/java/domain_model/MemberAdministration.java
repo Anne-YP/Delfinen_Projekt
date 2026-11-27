@@ -39,7 +39,7 @@ public class MemberAdministration {
      */
 
     public ArrayList<Member> getMembers() {
-        return members;
+        return new ArrayList<>(members);
     }
 
     public void loadMembers() {

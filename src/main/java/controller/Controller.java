@@ -3,6 +3,7 @@ package controller;
 import domain_model.*;
 
 import java.io.FileNotFoundException;
+import java.lang.reflect.Array;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
@@ -43,5 +44,9 @@ public class Controller {
 
     public void loadMembers() throws FileNotFoundException {
         memberAdministration.loadMembers();
+    }
+
+    public ArrayList<Member> getTrainingTeams(AgeGroup ageGroup) {
+        return trainingAdministration.getTrainingTeams(ageGroup);
     }
 }

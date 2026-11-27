@@ -1,12 +1,10 @@
 package userinterface;
 
 import controller.Controller;
-import domain_model.Discipline;
-import domain_model.Member;
-import domain_model.UserRole;
+import domain_model.*;
+import jdk.jshell.SourceCodeAnalysis;
 
 import java.io.FileNotFoundException;
-import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
@@ -148,7 +146,7 @@ public class UserInterface {
             int coachChoice = readInt("\nValg: ");
 
             switch (coachChoice) {
-                // case 1 ->
+                case 1 -> showTrainingTeams();
                 // case 2 ->
                 // case 3 ->
                 // case 4 ->
@@ -308,6 +306,41 @@ public class UserInterface {
         if (members.isEmpty()) {
             System.out.println("Ingen medlemmer oprettet.");
             System.out.println("--------------------------");
+        }
+    }
+
+    public void showTrainingTeams(AgeGroup ageGroup) {
+        System.out.println("=== " + ageGroup + " hold ===");
+        ArrayList<Member> teamMembers = controller.getTrainingTeams(ageGroup);
+        for (Member member : teamMembers) {
+            if (member instanceof CompetitiveSwimmer swimmer) {
+                System.out.println("Medlem " + swimmer.getMemberId() + ": " + swimmer.getName());
+                System.out.println("Konkurrencesvømmer");
+                System.out.println("Discipliner: " + swimmer.getDisciplines());
+                System.out.println("-----------------------------------");
+            }
+            else {
+                System.out.println("Medlem " + member.getMemberId() + ": " + member.getName());
+                System.out.println("Motionist");
+                System.out.println("-----------------------------------");
+            }
+            if (teamMembers.isEmpty()) {
+                System.out.println("Der er ingen medlemmer på dette hold");
+                return;
+            }
+        }
+    }
+
+    public void selectTrainingTeam() {
+        System.out.println("""
+                === Vælg hold ===
+                1. Junior
+                2. Senior
+                0. Tilbage""");
+        int choice = readInt("Valg: ");
+        switch (choice) {
+            case 1 -> AgeGroup.JUNIOR;
+
         }
     }
 }

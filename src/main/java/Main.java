@@ -15,7 +15,7 @@ public class Main {
 
         MemberAdministration memberAdministration = new MemberAdministration(fileHandlerMember);
         QuotaAdministration quotaAdministration = new QuotaAdministration(fileHandlerQuota);
-        TrainingAdministration trainingAdministration = new TrainingAdministration(fileHandlerTraining);
+        TrainingAdministration trainingAdministration = new TrainingAdministration(memberAdministration, fileHandlerTraining);
 
         Controller controller = new Controller(memberAdministration, quotaAdministration, trainingAdministration);
 
