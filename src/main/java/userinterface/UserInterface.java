@@ -146,7 +146,7 @@ public class UserInterface {
             int coachChoice = readInt("\nValg: ");
 
             switch (coachChoice) {
-                case 1 -> showTrainingTeams();
+                case 1 -> selectTrainingTeam();
                 // case 2 ->
                 // case 3 ->
                 // case 4 ->
