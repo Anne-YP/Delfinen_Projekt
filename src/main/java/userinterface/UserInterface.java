@@ -230,6 +230,7 @@ public class UserInterface {
                             "0. Færdig med valg\n" +
                             "9. Fortryd konkurrencesvømmer\n");
                     System.out.print("Valg: ");
+
                     int choice = scanner.nextInt();
                     scanner.nextLine();
 
@@ -302,9 +303,9 @@ public class UserInterface {
         }
         if (members.isEmpty()) {
             System.out.println("Ingen medlemmer oprettet.");
-            System.out.println("--------------------------");
-        }
-    }
+
+        System.out.println("--------------------------");
+    }}
 
     private void editMember() {
         System.out.println("Rediger medlem valgt.\n Indtast navn på det medlem, der skal redigeres:");
@@ -470,8 +471,7 @@ public class UserInterface {
         }
     }
 
-
-    public void showTrainingTeams(AgeGroup ageGroup) {
+public void showTrainingTeams(AgeGroup ageGroup) {
         System.out.println("=================");
         System.out.println("= " + ageGroup + " holdet =");
         System.out.println("=================");
