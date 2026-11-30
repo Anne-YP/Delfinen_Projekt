@@ -2,6 +2,8 @@ package domain_model;
 
 import datasource.FileHandler;
 
+import java.util.ArrayList;
+
 public class QuotaAdministration {
     private FileHandler fileHandler;
 
@@ -10,7 +12,31 @@ public class QuotaAdministration {
     }
 }
 
-/* METODER:
-1. Se forventet kontingentindtægt
-2. Se liste over medlemme i restance
- */
+    public int calculateQuota (Member member) {
+
+        if (!member.isActive()) {
+            return Quota.PASSIVE_MEMBER;
+        }
+
+        if (member.getAgeGroup() == AgeGroup.JUNIOR) {
+            return Quota.JUNIOR_MEMBER;
+        }
+
+        if (member.getAge() > 60) {
+            return Quota.SENIOR_MEMBER * Quota.SENIOR_DISCOUNT_PERCENT / 100;
+        }
+
+        return Quota.SENIOR_MEMBER;
+    }
+
+    public int calculateTotalExpectedIncome(ArrayList<Member> members) {
+
+        int totalIncome = 0;
+
+        for (Member member : members) {
+            totalIncome += calculateQuota(member);
+        }
+
+        return totalIncome;
+    }
+}

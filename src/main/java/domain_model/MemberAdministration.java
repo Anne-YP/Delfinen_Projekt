@@ -32,12 +32,6 @@ public class MemberAdministration {
         fileHandler.saveMembers(members);
     }
 
-    /* Ved ikke om vi også skal bruge den her:
-    public void addMember(Member member) {
-    members.add(member);
-    }
-     */
-
     public ArrayList<Member> getMembers() {
         return new ArrayList<>(members);
     }
@@ -58,6 +52,52 @@ public class MemberAdministration {
             }
         }
         nextMemberId = highestID + 1;
+    }
+
+    public ArrayList<Member> searchMembers(String searchtext) {
+        ArrayList<Member> matches = new ArrayList<>();
+        String text = searchtext.toLowerCase();
+        for (Member member : members) {
+            if (member.getName().toLowerCase().contains(text)) {
+                matches.add(member);
+            }
+        }
+        return matches;
+    }
+
+    public boolean deleteMember(Member member) {
+        return members.remove(member);
+    }
+
+    public boolean editMember(Member member, String name, LocalDate dateOfBirth, boolean isActive, boolean isCompetitive) {
+        if (!members.contains(member)) {
+            return false;
+        }
+        member.setName(name);
+        member.setDateOfBirth(dateOfBirth);
+        member.setActive(isActive);
+        member.setCompetitive(isCompetitive);
+        return true;
+    }
+
+    public boolean registerPayment(Member member) {
+        if(member.isQuotaPaid()) {
+            return false;
+        }
+
+        member.setQuotaPaid(true);
+        return true;
+    }
+
+    public Member findMemberById(int memberId) {
+
+        for(Member member : members) {
+            if(member.getMemberId() == memberId) {
+                return member;
+            }
+        }
+
+        return null;
     }
 }
 
