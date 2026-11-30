@@ -132,7 +132,7 @@ public class UserInterface {
         boolean running = true;
         while (running) {
             System.out.println();
-            System.out.println("\n=== TRÆNER ADMINISTRATION ===");
+            System.out.println("=== TRÆNER ADMINISTRATION ===");
             System.out.println("1. Se holdoversigt"); // herunder junior eller senior, vis konkurrencesvømmere samt hvilke discipliner de er aktive i
             System.out.println("2. Registrér træningstid"); // for disciplin med dato
             System.out.println("3. Registrér stævneresultat"); // med stævnets navn, dato, disciplin, placering og tid
@@ -471,41 +471,53 @@ public class UserInterface {
     }
 
 
-public void showTrainingTeams(AgeGroup ageGroup) {
-    System.out.println("=== " + ageGroup + " hold ===");
-    ArrayList<Member> teamMembers = controller.getTrainingTeams(ageGroup);
-    for (Member member : teamMembers) {
-        if (member instanceof CompetitiveSwimmer swimmer) {
-            System.out.println("Medlem " + swimmer.getMemberId() + ": " + swimmer.getName());
-            System.out.println("Konkurrencesvømmer");
-            System.out.println("Discipliner: " + swimmer.getDisciplines());
-            System.out.println("-----------------------------------");
-        } else {
-            System.out.println("Medlem " + member.getMemberId() + ": " + member.getName());
-            System.out.println("Motionist");
-            System.out.println("-----------------------------------");
-        }
+    public void showTrainingTeams(AgeGroup ageGroup) {
+        System.out.println("=================");
+        System.out.println("= " + ageGroup + " holdet =");
+        System.out.println("=================");
+
+        ArrayList<Member> teamMembers = controller.getTrainingTeams(ageGroup);
+
         if (teamMembers.isEmpty()) {
             System.out.println("Der er ingen medlemmer på dette hold");
             return;
         }
-    }
-}
 
-public void selectTrainingTeam() {
-    System.out.println("""
-            === Vælg hold ===
-            1. Junior
-            2. Senior
-            0. Tilbage""");
-    int choice = readInt("Valg: ");
-    switch (choice) {
-        case 1 -> showTrainingTeams(AgeGroup.JUNIOR);
-        case 2 -> showTrainingTeams(AgeGroup.SENIOR);
-        case 0 -> {
-            return;
+        for (Member member : teamMembers) {
+            if (member instanceof CompetitiveSwimmer swimmer) {
+                System.out.println("Medlem " + swimmer.getMemberId() + ": " + swimmer.getName());
+                System.out.println("Konkurrencesvømmer");
+                System.out.println("Discipliner: " + swimmer.getDisciplines());
+            } else {
+                System.out.println("Medlem " + member.getMemberId() + ": " + member.getName());
+                System.out.println("Motionist");
+            }
+            System.out.println("-----------------------------------");
         }
-        default -> System.out.println("Ugyldigt valg");
     }
-}
+
+    public void selectTrainingTeam() {
+        boolean running = true;
+
+        while (running) {
+            System.out.println("""
+                    === Vælg hold ===
+                    1. Junior
+                    2. Senior
+                    0. Tilbage""");
+            int choice = readInt("Valg: ");
+            switch (choice) {
+                case 1 -> {
+                    showTrainingTeams(AgeGroup.JUNIOR);
+                    running = false;
+                }
+                case 2 -> {
+                    showTrainingTeams(AgeGroup.SENIOR);
+                    running = false;
+                }
+                case 0 -> running = false;
+                default -> System.out.println("Ugyldigt valg");
+            }
+        }
+    }
 }
