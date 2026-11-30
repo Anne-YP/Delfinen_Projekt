@@ -339,8 +339,12 @@ public class UserInterface {
                 0. Tilbage""");
         int choice = readInt("Valg: ");
         switch (choice) {
-            case 1 -> AgeGroup.JUNIOR;
-
+            case 1 -> showTrainingTeams(AgeGroup.JUNIOR);
+            case 2 -> showTrainingTeams(AgeGroup.SENIOR);
+            case 0 -> {
+                return;
+            }
+            default -> System.out.println("Ugyldigt valg");
         }
     }
 }
