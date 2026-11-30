@@ -11,6 +11,8 @@ public class Controller {
     private QuotaAdministration quotaAdministration;
     private TrainingAdministration trainingAdministration;
 
+    boolean changed;
+
     public Controller(MemberAdministration memberAdministration, QuotaAdministration quotaAdministration, TrainingAdministration trainingAdministration) {
         this.memberAdministration = memberAdministration;
         this.quotaAdministration = quotaAdministration;
@@ -37,6 +39,20 @@ public class Controller {
 
     public ArrayList<Member> getMembers() {
         return memberAdministration.getMembers();
+    }
+
+    public ArrayList<Member> searchMembers(String searchText) {
+        return memberAdministration.searchMembers(searchText);
+    }
+
+    public boolean deleteMember(Member member) {
+        changed = true;
+        return memberAdministration.deleteMember(member);
+    }
+
+    public boolean editMember(Member member, String name, LocalDate dateOfBirth, boolean isActive, boolean isCompetitive) {
+        changed = true;
+        return memberAdministration.editMember(member, name, dateOfBirth, isActive, isCompetitive);
     }
 
     public int calculateTotalExpectedIncome() {
