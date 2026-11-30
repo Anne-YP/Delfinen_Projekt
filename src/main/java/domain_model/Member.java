@@ -48,8 +48,10 @@ public class Member {
     public LocalDate getDateOfBirth() {
         return dateOfBirth;
     }
+
     public void setDateOfBirth(LocalDate dateOfBirth) {
         this.dateOfBirth = dateOfBirth;
+        this.ageGroup = calculateAgeGroup(dateOfBirth);
     }
 
     public int getMemberId(){
@@ -102,7 +104,7 @@ public class Member {
         String ActiveMemberText =  isActive ? "Aktiv" : "Passiv";
         String CompetitiveMemberText = isCompetitive ? "Ja" : "Nej";
         return "Navn: " + name
-                + "\nFødselsdato: " + dateOfBirth
+                + "\nFødselsdato: " + dateOfBirth + "(" + getAge() + " år)"
                 + "\nMedlemsnummer: " + memberId
                 + "\nAktiv/Passiv: " + ActiveMemberText
                 + "\nKonkurrencesvømmer: " + CompetitiveMemberText

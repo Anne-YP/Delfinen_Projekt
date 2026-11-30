@@ -92,15 +92,12 @@ public class UserInterface {
             System.out.println("4. Se medlemsoversigt"); // med navn, alder, junior/senior, aktivitetsform (passiv, motionist eller konkurrence)
             System.out.println("0. Afslut");
 
-            //Skal vi ikke også have en afslut-mulighed?
-            // System.out.println("0. Afslut");
-
             int chairmanChoice = readInt("\nValg: ");
 
             switch (chairmanChoice) {
                 case 1 -> createMember();
-                // case 2 -> editMember()
-                // case 3 -> deleteMember()
+                case 2 -> editMember();
+                case 3 -> deleteMember();
                 case 4 -> showAllMembers();
                 case 0 -> running = false;
                 default -> System.out.println("Ugyldigt valg.");
@@ -125,7 +122,7 @@ public class UserInterface {
                 // case 1 ->
                 case 2 -> registerPayment();
                 // case 3 ->
-                // case 4 ->
+                case 4 -> showTotalExpectedIncome();
                 case 0 -> running = false;
                 default -> System.out.println("Ugyldigt valg.");
             }
@@ -230,8 +227,9 @@ public class UserInterface {
                         "3. Rygcrawl\n" +
                         "4. Brystsvømning\n" +
                         "0. Færdig med valg\n" +
-                        "9. Fortryd konkurrencesvømmer\n" +
-                        "Valg: ");
+                        "9. Fortryd konkurrencesvømmer\n");
+                System.out.print("Valg: ");
+
                 int choice = scanner.nextInt();
                 scanner.nextLine();
 
@@ -305,6 +303,160 @@ public class UserInterface {
         }
             System.out.println("--------------------------");
         }
+
+        private void editMember() {
+            System.out.println("Rediger medlem valgt.\n Indtast navn på det medlem, der skal redigeres:");
+            String searchText = scanner.nextLine();
+            ArrayList<Member> members = controller.searchMembers(searchText);
+            if (members.isEmpty()) {
+                System.out.println("Medlem ikke fundet.");
+                return;
+            }
+            System.out.println("Antal medlemmer fundet: " + members.size());
+            for (int i = 0; i < members.size(); i++) {
+                System.out.println((i + 1) + ". " + members.get(i));
+            }
+            int choice = 0;
+            boolean validInput = false;
+            while (!validInput) {
+                try {
+                    System.out.print("Vælg nummer fra navnelisten. ");
+                    choice = Integer.parseInt(scanner.nextLine());
+                    if (choice == 0) {
+                        System.out.println("Redigering afbrudt.");
+                        return;
+                    }
+                    if (choice < 1 || choice > members.size()) {
+                        System.out.println("Ugyldigt valg. Vælg numemr fra navnelisten.");
+                    }
+                    else {
+                        validInput = true;
+                    }
+                }
+                catch (NumberFormatException e) {
+                    System.out.println("Ugyldigt valg. Vælg nummer fra navnelisten.");
+                }
+            }
+            Member selectedMember = members.get(choice - 1);
+            String updatedName = selectedMember.getName();
+            LocalDate updatedDateOfBirth = selectedMember.getDateOfBirth();
+            boolean updatedIsActive = selectedMember.isActive();
+            boolean updatedIsCompetitive = selectedMember.isCompetitive();
+
+            System.out.println("Nuværende navn: " + selectedMember.getName());
+            System.out.println("Indtast nyt navn (tryk 'Enter' for at beholde navn):");
+            String newName = scanner.nextLine();
+            if (!newName.isEmpty()) {
+                updatedName = newName;
+            }
+
+            System.out.println("Nuværende fødselsdato: " + selectedMember.getDateOfBirth());
+            boolean newDateOfBirthInput = false;
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+            while(!newDateOfBirthInput) {
+                System.out.print("Indtast ny fødselsdato (tryk 'Enter' for at beholde nuværende fødselsdato): ");
+                String newDateOfBirthText = scanner.nextLine();
+                if (newDateOfBirthText.isEmpty()) {
+                    newDateOfBirthInput = true;
+                }
+                else {
+                    try {
+                        updatedDateOfBirth = LocalDate.parse(newDateOfBirthText, formatter);
+                        if (updatedDateOfBirth.isAfter(LocalDate.now())) {
+                            System.out.println("Fødselsdato kan ikke ligge i fremtiden.");
+                        }
+                        else {
+                            newDateOfBirthInput = true;
+                        }
+                    }
+                    catch (DateTimeParseException e) {
+                        System.out.println("Ugyldigt datoformat. Brug dd-mm-yyyy.");
+                    }
+                }
+            }
+
+            System.out.println("Nuværende medlemsstatus: " + (selectedMember.isActive() ? "Aktiv" : "Passiv"));
+            boolean validStatusInput = false;
+            while (!validStatusInput) {
+                System.out.print("Aktivt medlem? (ja/nej, 'Enter' = behold status): ");
+                String statusInput = scanner.nextLine();
+                if (statusInput.isEmpty()) {
+                    validStatusInput = true;
+                }
+                else if (statusInput.equalsIgnoreCase("ja") || statusInput.equalsIgnoreCase("j")) {
+                    updatedIsActive = true;
+                    validStatusInput = true;
+                }
+                else if (statusInput.equalsIgnoreCase("n") || statusInput.equalsIgnoreCase("nej")) {
+                    updatedIsActive = false;
+                    validStatusInput = true;
+                }
+                else {
+                    System.out.println("Ugyldigt svar. Skriv j/ja eller n/nej.");
+                }
+            }
+            controller.editMember(selectedMember, updatedName, updatedDateOfBirth, updatedIsActive, updatedIsCompetitive);
+            System.out.println("Medlemsinformationer er opdateret.\n" + selectedMember);
+        }
+
+        private void deleteMember() {
+            System.out.println("Slet medlem valgt. Indtast navn: ");
+            String searchText = scanner.nextLine();
+
+            ArrayList<Member> members = controller.searchMembers(searchText);
+            if (members.isEmpty()) {
+                System.out.println("Medlem ikke fundet.");
+                return;
+            }
+            for (int i = 0; i < members.size(); i++) {
+                System.out.println((i + 1) + ". " + members.get(i));
+            }
+
+            int choice = 0;
+            boolean validInput = false;
+            while (!validInput) {
+                try {
+                    System.out.print("Vælg nummer fra navnelisten: ");
+                    choice = Integer.parseInt(scanner.nextLine());
+                    if (choice == 0) {
+                        System.out.println("Sletning afbrudt.");
+                        return;
+                    }
+                    if (choice < 1 || choice > members.size()) {
+                        System.out.println("Ugyldigt valg. Vælg et nummer fra navnelisten.");
+                    } else {
+                        validInput = true;
+                    }
+                }
+                catch (NumberFormatException e) {
+                    System.out.println("Ugyldigt valg. Vælg et nummer fra navnelisten.");
+                }
+            }
+            Member selectedMember = members.get(choice - 1);
+            boolean validDeleteInput = false;
+            while (!validDeleteInput) {
+                System.out.println("Vil du slette " + selectedMember.getName() + " som medlem (j/ja - n/nej)? ");
+                String answer = scanner.nextLine();
+                if (answer.equalsIgnoreCase("j") || answer.equalsIgnoreCase("ja")) {
+                    System.out.println(selectedMember.getName() + " er slettet som medlem.");
+                    controller.deleteMember(selectedMember);
+                    validDeleteInput = true;
+                } else if (answer.equalsIgnoreCase("n") || answer.equals("nej")) {
+                    System.out.println("Sletning afbrudt.");
+                    validDeleteInput = true;
+                }
+                else {
+                    System.out.println("Ugyldigt svar. Skriv j/ja eller n/nej.");
+                }
+            }
+        }
+
+    private void showTotalExpectedIncome() {
+        int totalIncome = controller.calculateTotalExpectedIncome();
+
+        System.out.println("\n=== Forventet samlet kontingentindtægt ===");
+        System.out.println("Samlet årlig kontingentindtægt: " + totalIncome + " kr.");
+    }
 
     private void registerPayment() {
 
