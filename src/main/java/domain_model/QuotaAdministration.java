@@ -10,7 +10,6 @@ public class QuotaAdministration {
     public QuotaAdministration (FileHandler filehandler) {
         this.fileHandler = filehandler;
     }
-}
 
     public int calculateQuota (Member member) {
 
