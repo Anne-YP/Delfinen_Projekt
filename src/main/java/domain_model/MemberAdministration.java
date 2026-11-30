@@ -55,6 +55,26 @@ public class MemberAdministration {
         member.setCompetitive(isCompetitive);
         return true;
     }
+
+    public boolean registerPayment(Member member) {
+        if(member.isQuotaPaid()) {
+            return false;
+        }
+
+        member.setQuotaPaid(true);
+        return true;
+    }
+
+    public Member findMemberById(int memberId) {
+
+        for(Member member : members) {
+            if(member.getMemberId() == memberId) {
+                return member;
+            }
+        }
+
+        return null;
+    }
 }
 
 

@@ -58,4 +58,12 @@ public class Controller {
     public int calculateTotalExpectedIncome() {
         return quotaAdministration.calculateTotalExpectedIncome(memberAdministration.getMembers());
     }
+
+    public Member findMemberById(int memberId) {
+        return memberAdministration.findMemberById(memberId);
+    }
+
+    public boolean registerPayment(Member member) {
+        return memberAdministration.registerPayment(member);
+    }
 }
