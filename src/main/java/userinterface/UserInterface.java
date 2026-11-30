@@ -96,7 +96,7 @@ public class UserInterface {
 
             switch (chairmanChoice) {
                 case 1 -> createMember();
-                // case 2 -> editMember()
+                case 2 -> editMember();
                 case 3 -> deleteMember();
                 case 4 -> showAllMembers();
                 case 0 -> running = false;
@@ -352,6 +352,7 @@ public class UserInterface {
 
             System.out.println("Nuværende fødselsdato: " + selectedMember.getDateOfBirth());
             boolean newDateOfBirthInput = false;
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
             while(!newDateOfBirthInput) {
                 System.out.print("Indtast ny fødselsdato (tryk 'Enter' for at beholde nuværende fødselsdato: )");
                 String newDateOfBirthText = scanner.nextLine();
@@ -360,8 +361,16 @@ public class UserInterface {
                 }
                 else {
                     try {
-                        updatedDateOfBirth =
-                        newDateOfBirthInput = true;
+                        updatedDateOfBirth = LocalDate.parse(newDateOfBirthText, formatter);
+                        if (updatedDateOfBirth.isAfter(LocalDate.now())) {
+                            System.out.println("Fødselsdato kan ikke ligge i fremtiden.");
+                        }
+                        else {
+                            newDateOfBirthInput = true;
+                        }
+                    }
+                    catch (DateTimeParseException e) {
+                        System.out.println("Ugyldigt datoformat. Brug dd-mm-yyyy.");
                     }
                 }
             }

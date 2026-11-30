@@ -37,6 +37,7 @@ public class Member {
     }
     public void setDateOfBirth(LocalDate dateOfBirth) {
         this.dateOfBirth = dateOfBirth;
+        this.ageGroup = calculateAgeGroup(dateOfBirth);
     }
 
     public int getMemberId(){
