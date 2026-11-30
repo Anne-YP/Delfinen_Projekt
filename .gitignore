@@ -10,6 +10,7 @@ target/
 .idea/compiler.xml
 .idea
 .idea/libraries/
+.idea/
 *.iws
 *.iml
 *.ipr

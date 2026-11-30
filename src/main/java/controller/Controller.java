@@ -54,4 +54,8 @@ public class Controller {
         changed = true;
         return memberAdministration.editMember(member, name, dateOfBirth, isActive, isCompetitive);
     }
+
+    public int calculateTotalExpectedIncome() {
+        return quotaAdministration.calculateTotalExpectedIncome(memberAdministration.getMembers());
+    }
 }
