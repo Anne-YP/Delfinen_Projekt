@@ -144,10 +144,10 @@ public class UserInterface {
 
             switch (coachChoice) {
                 case 1 -> selectTrainingTeam();
-                // case 2 ->
-                // case 3 ->
-                // case 4 ->
-                // case 5 ->
+                // case 2 -> registerTrainingTime()
+                // case 3 -> registerCompetitionTime()
+                // case 4 -> findCompetitiveSwimmerResults()
+                // case 5 -> printTopFiveDisciplineAndTeam()
                 case 0 -> running = false;
                 default -> System.out.println("Ugyldigt valg.");
             }
@@ -519,5 +519,9 @@ public void showTrainingTeams(AgeGroup ageGroup) {
                 default -> System.out.println("Ugyldigt valg");
             }
         }
+    }
+
+    public void selectTrainingResult() {
+
     }
 }
