@@ -5,7 +5,6 @@ import java.util.ArrayList;
 
 public class CompetitiveSwimmer extends Member{
 private ArrayList<Discipline> disciplines;
-private int trainingResult;
 
 // En konkurrencesvømmer har vel også attributter for stævner, stævnetid samt træningstid.
 // Er en træningstid ikke bare en attribut for en konkurrencesvømmer?
@@ -13,7 +12,6 @@ private int trainingResult;
     public CompetitiveSwimmer(String name, LocalDate dateOfBirth, int memberId, boolean isActive, boolean isCompetitive, ArrayList<Discipline> disciplines, int trainingResult) {
         super(name, dateOfBirth, memberId, isActive, isCompetitive);
         this.disciplines = disciplines;
-        this.trainingResult = trainingResult;
     }
 
     public ArrayList<Discipline> getDisciplines() {
@@ -24,13 +22,14 @@ private int trainingResult;
         disciplines.add(discipline);
     }
 
-    public int getTrainingResult() {
+    /* public int getTrainingResult() {
         return trainingResult;
     }
 
     public void setTrainingResult(int trainingResult) {
         this.trainingResult = trainingResult;
     }
+     */
 
     @Override
     public String toString(){

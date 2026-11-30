@@ -1,8 +1,15 @@
 package domain_model;
 
+import datasource.FileHandler;
+
 import java.util.ArrayList;
 
 public class QuotaAdministration {
+    private FileHandler fileHandler;
+
+    public QuotaAdministration (FileHandler filehandler) {
+        this.fileHandler = filehandler;
+    }
 
     public int calculateQuota (Member member) {
 

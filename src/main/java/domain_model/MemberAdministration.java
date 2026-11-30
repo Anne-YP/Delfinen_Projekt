@@ -1,33 +1,57 @@
 package domain_model;
 
+import datasource.FileHandler;
+
+import java.io.FileNotFoundException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class MemberAdministration {
     private ArrayList<Member> members;
     private int nextMemberId;
+    private FileHandler fileHandler;
 
-    //US3: Tilddel medlemsnummer automatisk
-    public MemberAdministration() {
+    //US3: Tildel medlemsnummer automatisk
+    public MemberAdministration(FileHandler fileHandler) {
         members = new ArrayList<>();
         nextMemberId = 1000;
+        this.fileHandler = fileHandler;
     }
 
-    public void addMember(String name, LocalDate dateOfBirth, boolean isActive, boolean isCompetitive, ArrayList<Discipline> disciplines) {
+    public void addMember(String name, LocalDate dateOfBirth, boolean isActive, boolean isCompetitive, ArrayList<Discipline> disciplines) throws FileNotFoundException {
         Member member;
         if (isCompetitive) {
             member = new CompetitiveSwimmer(name, dateOfBirth, nextMemberId, isActive, isCompetitive, disciplines, 0);
 
-        }
-        else {
+        } else {
             member = new Member(name, dateOfBirth, nextMemberId, isActive, isCompetitive);
         }
         members.add(member);
         nextMemberId++;
+
+        fileHandler.saveMembers(members);
     }
 
     public ArrayList<Member> getMembers() {
-        return members;
+        return new ArrayList<>(members);
+    }
+
+    public void loadMembers() {
+        // I tilfælde af at listen er tom, fx ved første opstart, skal programmet ikke gå ned.
+        try {
+            members = fileHandler.loadMembers();
+        } catch (FileNotFoundException e) {
+            members = new ArrayList<>();
+        }
+
+        int highestID = 999;
+
+        for (Member member : members) {
+            if (member.getMemberId() > highestID) {
+                highestID = member.getMemberId();
+            }
+        }
+        nextMemberId = highestID + 1;
     }
 
     public ArrayList<Member> searchMembers(String searchtext) {
