@@ -104,7 +104,7 @@ public class Member {
         String ActiveMemberText =  isActive ? "Aktiv" : "Passiv";
         String CompetitiveMemberText = isCompetitive ? "Ja" : "Nej";
         return "Navn: " + name
-                + "\nFødselsdato: " + dateOfBirth + "(" + getAge() + " år)"
+                + "\nFødselsdato: " + dateOfBirth + " (" + getAge() + " år)"
                 + "\nMedlemsnummer: " + memberId
                 + "\nAktiv/Passiv: " + ActiveMemberText
                 + "\nKonkurrencesvømmer: " + CompetitiveMemberText
