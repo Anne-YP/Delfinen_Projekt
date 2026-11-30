@@ -305,7 +305,7 @@ public class UserInterface {
         }
 
         private void editMember() {
-            System.out.print("Rediger medlem valgt. Indtast navn på det medlem, der skal redigeres. ");
+            System.out.println("Rediger medlem valgt.\n Indtast navn på det medlem, der skal redigeres:");
             String searchText = scanner.nextLine();
             ArrayList<Member> members = controller.searchMembers(searchText);
             if (members.isEmpty()) {
@@ -320,7 +320,7 @@ public class UserInterface {
             boolean validInput = false;
             while (!validInput) {
                 try {
-                    System.out.println("Vælg nummer fra navnelisten. ");
+                    System.out.print("Vælg nummer fra navnelisten. ");
                     choice = Integer.parseInt(scanner.nextLine());
                     if (choice == 0) {
                         System.out.println("Redigering afbrudt.");
@@ -344,7 +344,7 @@ public class UserInterface {
             boolean updatedIsCompetitive = selectedMember.isCompetitive();
 
             System.out.println("Nuværende navn: " + selectedMember.getName());
-            System.out.println("Indtast nyt navn (tryk 'Enter' for at beholde navn): ");
+            System.out.println("Indtast nyt navn (tryk 'Enter' for at beholde navn):");
             String newName = scanner.nextLine();
             if (!newName.isEmpty()) {
                 updatedName = newName;
@@ -354,7 +354,7 @@ public class UserInterface {
             boolean newDateOfBirthInput = false;
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
             while(!newDateOfBirthInput) {
-                System.out.print("Indtast ny fødselsdato (tryk 'Enter' for at beholde nuværende fødselsdato: )");
+                System.out.print("Indtast ny fødselsdato (tryk 'Enter' for at beholde nuværende fødselsdato): ");
                 String newDateOfBirthText = scanner.nextLine();
                 if (newDateOfBirthText.isEmpty()) {
                     newDateOfBirthInput = true;
@@ -396,7 +396,7 @@ public class UserInterface {
                 }
             }
             controller.editMember(selectedMember, updatedName, updatedDateOfBirth, updatedIsActive, updatedIsCompetitive);
-            System.out.println(selectedMember);
+            System.out.println("Medlemsinformationer er opdateret.\n" + selectedMember);
         }
 
         private void deleteMember() {
@@ -416,7 +416,7 @@ public class UserInterface {
             boolean validInput = false;
             while (!validInput) {
                 try {
-                    System.out.println("Vælg nummer fra navnelisten: ");
+                    System.out.print("Vælg nummer fra navnelisten: ");
                     choice = Integer.parseInt(scanner.nextLine());
                     if (choice == 0) {
                         System.out.println("Sletning afbrudt.");
