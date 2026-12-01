@@ -2,10 +2,12 @@ package domain_model;
 
 import java.time.LocalDate;
 import java.time.Period;
+import java.time.format.DateTimeFormatter;
 
 public class Member {
     private String name;
     private LocalDate dateOfBirth;
+    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
     private int memberId;
     private boolean isActive;
     private boolean isCompetitive;
@@ -24,6 +26,8 @@ public class Member {
         this.quotaPaid = false;
     }
 
+        // Filehandler skal bruge følgende member-objekt for at kunne gemme om hvorvidt et member har betalt sit kontingent.
+        // Så for at Filehandler kan gemme om et medlem har betalt sit kontingent, skal den følgende bruges.
     public Member (String name, LocalDate dateOfBirth, int memberId, boolean isActive, boolean isCompetitive,
                    boolean quotaPaid) {
         this.name = name;
@@ -107,7 +111,7 @@ public class Member {
         String ActiveMemberText = isActive ? "Aktiv" : "Passiv";
         String CompetitiveMemberText = isCompetitive ? "Ja" : "Nej";
         return "Navn: " + name
-                + "\nFødselsdato: " + dateOfBirth + " (" + getAge() + " år)"
+                + "\nFødselsdato: " + dateOfBirth.format(formatter) + " (" + getAge() + " år)"
                 + "\nMedlemsnummer: " + memberId
                 + "\nAktiv/Passiv: " + ActiveMemberText
                 + "\nKonkurrencesvømmer: " + CompetitiveMemberText
