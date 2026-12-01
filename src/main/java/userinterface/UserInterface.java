@@ -144,7 +144,7 @@ public class UserInterface {
 
             switch (coachChoice) {
                 case 1 -> selectTrainingTeam();
-                // case 2 -> registerTrainingTime()
+                case 2 -> registerTrainingTime();
                 // case 3 -> registerCompetitionTime()
                 // case 4 -> findCompetitiveSwimmerResults()
                 // case 5 -> printTopFiveDisciplineAndTeam()
@@ -304,8 +304,9 @@ public class UserInterface {
         if (members.isEmpty()) {
             System.out.println("Ingen medlemmer oprettet.");
 
-        System.out.println("--------------------------");
-    }}
+            System.out.println("--------------------------");
+        }
+    }
 
     private void editMember() {
         System.out.println("Rediger medlem valgt.\n Indtast navn på det medlem, der skal redigeres:");
@@ -471,7 +472,7 @@ public class UserInterface {
         }
     }
 
-public void showTrainingTeams(AgeGroup ageGroup) {
+    public void showTrainingTeams(AgeGroup ageGroup) {
         System.out.println("=================");
         System.out.println("= " + ageGroup + " holdet =");
         System.out.println("=================");
@@ -521,7 +522,103 @@ public void showTrainingTeams(AgeGroup ageGroup) {
         }
     }
 
-    public void selectTrainingResult() {
+    public void registerTrainingTime() {
+        selectCompetitiveSwimmer();
+    }
 
+    public CompetitiveSwimmer selectCompetitiveSwimmer() {
+        while (true) {
+            System.out.println("=== Find konkurrencesvømmer ===\n" +
+                    "1. Søg på navn.\n" +
+                    "2. Søg på medlemsnummer\n" +
+                    "0. Tilbage");
+            int choice = readInt("Valg: ");
+
+            switch (choice) {
+                case 1 -> {
+                    System.out.print("Indtast navn: ");
+                    String name = scanner.nextLine();
+
+                    ArrayList<Member> matches = controller.searchMembers(name);
+
+                    // Vi tjekker om listen er tom
+                    if (matches.isEmpty()) {
+                        System.out.println("Der findes ingen medlemmer med det navn");
+
+                        // Vi tjekker, om listen indeholder mere end ét match
+                    } else if (matches.size() > 1) {
+                        System.out.println("Der findes flere medlemmer med det navn:");
+
+                        // Vi udskriver navnene, så brugeren kan vælge
+                        int counter = 1;
+                        for (Member match : matches) {
+                            System.out.println(counter + ". " + match.getName());
+                            counter++;
+                        }
+
+                        int nameChoice;
+
+                        while (true) {
+                            nameChoice = readInt("Vælg det korrekte navn");
+
+                            if (nameChoice >= 1 && nameChoice <= matches.size()) {
+                                break;
+                            }
+
+                            System.out.println("Ugyldigt valg");
+                        }
+
+                        // Vi henter det valgte medlem, og tjekker om de er konkurrencesvømmer
+                        Member selectedMember = matches.get(nameChoice - 1);
+
+                        CompetitiveSwimmer swimmer = checkCompetitiveSwimmer(selectedMember);
+                        if (swimmer != null) {
+                            return swimmer;
+                        }
+
+                        // Findes der kun ét medlem med det navn, går vi direkte til konkurrencesvømmer-validering
+                    } else {
+                        Member selectedMember = matches.getFirst();
+
+                        CompetitiveSwimmer swimmer = checkCompetitiveSwimmer(selectedMember);
+                        if (swimmer != null) {
+                            return swimmer;
+                        }
+                    }
+                }
+
+                case 2 -> {
+                    int memberID = readInt("Indtast medlemsnummer: ");
+
+                    Member selectedMember = controller.findMemberById(memberID);
+
+                    if (selectedMember == null) {
+                        System.out.println("Der findes ingen medlemmer med det medlemsnummer");
+                    } else {
+                        CompetitiveSwimmer swimmer = checkCompetitiveSwimmer(selectedMember);
+                        if (swimmer != null) {
+                            return swimmer;
+                        }
+                    }
+                }
+
+                case 0 -> {
+                    return null;
+                }
+
+                default -> System.out.println("Ugyldigt input");
+            }
+        }
+    }
+
+    // Hjælpemetode til at tjekke, om Member er en CompetitiveSwimmer
+    public CompetitiveSwimmer checkCompetitiveSwimmer(Member member) {
+        if (member instanceof CompetitiveSwimmer swimmer) {
+            return swimmer;
+        } else {
+            System.out.println("Medlemmet er ikke konkurrencesvømmer");
+            return null;
+        }
     }
 }
+

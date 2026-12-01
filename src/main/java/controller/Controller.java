@@ -4,6 +4,7 @@ import domain_model.*;
 
 import java.io.FileNotFoundException;
 import java.lang.reflect.Array;
+import java.time.Duration;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
@@ -76,5 +77,9 @@ public class Controller {
 
     public ArrayList<Member> getTrainingTeams(AgeGroup ageGroup) {
         return trainingAdministration.getTrainingTeams(ageGroup);
+    }
+
+    public boolean registerTrainingTime(CompetitiveSwimmer swimmer, Discipline discipline, Duration time, LocalDate date) {
+        return trainingAdministration.registerTrainingTime(swimmer, discipline, time, date);
     }
 }
