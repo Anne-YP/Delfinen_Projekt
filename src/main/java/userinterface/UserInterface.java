@@ -176,6 +176,7 @@ public class UserInterface {
             System.out.println("Indtast fødselsdato. (dd-mm-yyyy): ");
             String input = scanner.nextLine();
             try {
+                // TJEK OM DATOBEREGNING SKAL REFAKTORERES EFTER OPDATEREDE METODER I MEMBER --> PÅ GRUND AF TESTS
                 dateOfBirth = LocalDate.parse(input, formatter);
                 if (dateOfBirth.isAfter(LocalDate.now())) {
                     System.out.println("Fødselsdatoen kan ikke ligge i fremtiden.");

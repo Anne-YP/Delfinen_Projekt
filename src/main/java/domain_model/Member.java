@@ -55,6 +55,13 @@ public class Member {
     }
 
     public void setDateOfBirth(LocalDate dateOfBirth) {
+        if (dateOfBirth.isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException("Fødselsdatoen kan ikke ligge i fremtiden.");
+        }
+        // HUSK AT ÆNDRE ALDERSGRÆNSEN TIL 120
+        if (dateOfBirth.isBefore(LocalDate.now().minusYears(100))) {
+            throw new IllegalArgumentException("Ugyldig alder.");
+        }
         this.dateOfBirth = dateOfBirth;
         this.ageGroup = calculateAgeGroup(dateOfBirth);
     }
