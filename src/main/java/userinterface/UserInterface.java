@@ -5,9 +5,11 @@ import domain_model.*;
 import jdk.jshell.SourceCodeAnalysis;
 
 import java.io.FileNotFoundException;
+import java.time.Duration;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -178,8 +180,9 @@ public class UserInterface {
                 if (dateOfBirth.isAfter(LocalDate.now())) {
                     System.out.println("Fødselsdatoen kan ikke ligge i fremtiden.");
                     dateOfBirth = null;
-                } else if (dateOfBirth.isBefore(LocalDate.now().minusYears(100))) {
+                } else if (dateOfBirth.isBefore(LocalDate.now().minusYears(120))) {
                     System.out.println("Ugyldig datoformat. For høj alder.");
+                    dateOfBirth = null;
                 }
             } catch (DateTimeParseException e) {
                 System.out.println("Ugyldigt datoformat. Brug formatet dd-mm-yyyy.");
@@ -524,11 +527,83 @@ public class UserInterface {
 
     public void registerTrainingTime() {
         CompetitiveSwimmer swimmer = selectCompetitiveSwimmer();
-        // CompetitiveSwimmer returneret
         if (swimmer == null) {
             return;
         }
+        Discipline discipline = selectDiscipline(swimmer);
+        if (discipline == null) {
+            return;
+        }
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy").withResolverStyle(ResolverStyle.STRICT);
 
+        LocalDate date = null;
+
+        while (date == null) {
+            System.out.print("Indtast tidspunktet for træningstiden (dd-MM-yyyy): ");
+            String dateInput = scanner.nextLine().trim();
+
+            try {
+                date = LocalDate.parse(dateInput, formatter);
+
+                if (date.isAfter(LocalDate.now())) {
+                    System.out.println("Datoen må ikke være i fremtiden");
+                    date = null;
+                }
+
+            } catch (DateTimeParseException e) {
+                System.out.println("Ugyldig dato, prøv igen. ");
+            }
+        }
+
+        int minutes;
+        int seconds;
+        int hundredths;
+        Duration time = null;
+
+        while (time == null) {
+            System.out.print("Indtast den nye træningstid (mm:ss.hh): ");
+            String timeInput = scanner.nextLine().trim();
+
+        /* FORKLARING AF VALIDERING:
+        \\d+ = et eller flere cifre.
+        : = et kolon.
+        \\d{2} = præcis to cifre.
+        \\. = et punktum.
+        \\d{2} = præcis to cifre.
+         */
+
+            if (!timeInput.matches("\\d+:\\d{2}\\.\\d{2}")) {
+                System.out.println("Ugyldigt tidsformat. Benyt mm:ss.hh.");
+                continue;
+            }
+
+            String[] parts = timeInput.split(":");
+            String[] timeParts = parts[1].split("\\.");
+
+            try {
+                minutes = Integer.parseInt(parts[0]);
+                seconds = Integer.parseInt(timeParts[0]);
+                hundredths = Integer.parseInt(timeParts[1]);
+
+            } catch (NumberFormatException e) {
+                System.out.println("Den indtastede tid er ikke gyldig");
+                continue;
+            }
+
+            if (seconds > 59) {
+                System.out.println("Sekunder skal være mellem 00 og 59");
+                continue;
+            }
+
+            time = Duration.ofMinutes(minutes).plusSeconds(seconds).plusMillis(hundredths * 10L);
+        }
+
+        boolean isNewBestTime = controller.registerTrainingTime(swimmer, discipline, time, date);
+        if (isNewBestTime) {
+            System.out.println("Den nye træningstid er ny rekord inden for disciplinen!");
+        } else {
+            System.out.println("Den nye træningstid er ikke rekord, men er registreret");
+        }
     }
 
     public CompetitiveSwimmer selectCompetitiveSwimmer() {
@@ -551,7 +626,7 @@ public class UserInterface {
                     if (matches.isEmpty()) {
                         System.out.println("Der findes ingen medlemmer med det navn");
 
-                    // Vi tjekker, om listen indeholder mere end ét match
+                        // Vi tjekker, om listen indeholder mere end ét match
                     } else if (matches.size() > 1) {
                         System.out.println("Der findes flere medlemmer med det navn:");
 
@@ -582,7 +657,7 @@ public class UserInterface {
                             return swimmer;
                         }
 
-                    // Findes der kun ét medlem med det navn, går vi direkte til konkurrencesvømmer-validering
+                        // Findes der kun ét medlem med det navn, går vi direkte til konkurrencesvømmer-validering
                     } else {
                         Member selectedMember = matches.getFirst();
 
@@ -626,5 +701,19 @@ public class UserInterface {
             return null;
         }
     }
+
+    public Discipline selectDiscipline(CompetitiveSwimmer swimmer) {
+        ArrayList<Discipline> disciplines = swimmer.getDisciplines();
+
+        int counter = 1;
+
+        for (Discipline discipline : disciplines) {
+            System.out.println(counter + ". " + discipline);
+        }
+
+        int choice = readInt("Vælg disciplin: ");
+        return disciplines.get(choice - 1);
+    }
 }
+
 
