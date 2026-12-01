@@ -35,6 +35,7 @@ public class TrainingAdministration {
         for (TrainingResult trainingresult : trainingResults) {
             // Først tjekker vi, om der findes et træningsresultat for valgte svømmer og disciplin
             if (trainingresult.getSwimmer().equals(swimmer) && trainingresult.getDiscipline().equals(discipline)) {
+
                 // Herefter tjekker vi, om der overhovedet findes et træningsresultat. Hvis ikke, er det nye/første det bedste.
                 if (bestResult == null) {
                     bestResult = trainingresult;
@@ -59,11 +60,11 @@ public class TrainingAdministration {
         if (bestResult == null) {
             isNewBestTime = true;
 
-            // Ellers tester vi, om det nye resultat er bedre end det gamle bedste resultat.
+        // Ellers tester vi, om det nye resultat er bedre end det gamle bedste resultat.
         } else if (bestResult.getTime().compareTo(newResult.getTime()) > 0) {
             isNewBestTime = true;
 
-            // Hvis ikke, tilføjes det nye resultat, men det gamle resultat forbliver rekorden.
+        // Hvis ikke, tilføjes det nye resultat, men det gamle resultat forbliver rekorden.
         } else {
             isNewBestTime = false;
         }
@@ -71,19 +72,3 @@ public class TrainingAdministration {
         return isNewBestTime;
     }
 }
-
-/* METODER:
-1. Vis oversigt over junior- og seniorhold (konkurrencesvømmere og discipliner)
-
-Eksempel:
-Medlem 1003 - Hanne Petersen
-Konkurrencesvømmer
-Discipliner: Rygcrawl, Brystsvømning
-
-Medlem 1024 - Michael Svendsen
-Motionist
-
-2. Registrer træningstid for konkurrencesvømmere i disciplin m. dato
-3. Registrer stævneresultater for konkurrencesvømmer
-4. Se top 5 i discipliner for hvv. juniorer og seniorer
- */

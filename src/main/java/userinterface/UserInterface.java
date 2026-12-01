@@ -523,15 +523,21 @@ public class UserInterface {
     }
 
     public void registerTrainingTime() {
-        selectCompetitiveSwimmer();
+        CompetitiveSwimmer swimmer = selectCompetitiveSwimmer();
+        // CompetitiveSwimmer returneret
+        if (swimmer == null) {
+            return;
+        }
+
     }
 
     public CompetitiveSwimmer selectCompetitiveSwimmer() {
         while (true) {
-            System.out.println("=== Find konkurrencesvømmer ===\n" +
-                    "1. Søg på navn.\n" +
-                    "2. Søg på medlemsnummer\n" +
-                    "0. Tilbage");
+            System.out.println("""
+                    === Find konkurrencesvømmer ===
+                    1. Søg på navn.
+                    2. Søg på medlemsnummer
+                    0. Tilbage""");
             int choice = readInt("Valg: ");
 
             switch (choice) {
@@ -545,7 +551,7 @@ public class UserInterface {
                     if (matches.isEmpty()) {
                         System.out.println("Der findes ingen medlemmer med det navn");
 
-                        // Vi tjekker, om listen indeholder mere end ét match
+                    // Vi tjekker, om listen indeholder mere end ét match
                     } else if (matches.size() > 1) {
                         System.out.println("Der findes flere medlemmer med det navn:");
 
@@ -576,7 +582,7 @@ public class UserInterface {
                             return swimmer;
                         }
 
-                        // Findes der kun ét medlem med det navn, går vi direkte til konkurrencesvømmer-validering
+                    // Findes der kun ét medlem med det navn, går vi direkte til konkurrencesvømmer-validering
                     } else {
                         Member selectedMember = matches.getFirst();
 
