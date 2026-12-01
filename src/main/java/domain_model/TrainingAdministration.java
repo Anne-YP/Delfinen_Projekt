@@ -53,19 +53,22 @@ public class TrainingAdministration {
         TrainingResult newResult = new TrainingResult(swimmer, discipline, time, date);
         TrainingResult bestResult = findBestTrainingResult(swimmer, discipline);
 
+        boolean isNewBestTime;
+
         // Først tester vi, om der overhovedet er et tidligere resultat.
         if (bestResult == null) {
-            trainingResults.add(newResult);
-            return true;
-        // Ellers tester vi, om det nye resultat er bedre end det gamle bedste resultat.
+            isNewBestTime = true;
+
+            // Ellers tester vi, om det nye resultat er bedre end det gamle bedste resultat.
         } else if (bestResult.getTime().compareTo(newResult.getTime()) > 0) {
-            trainingResults.add(newResult);
-            return true;
-        // Hvis ikke, tilføjes det nye resultat, men det gamle resultat forbliver rekorden.
+            isNewBestTime = true;
+
+            // Hvis ikke, tilføjes det nye resultat, men det gamle resultat forbliver rekorden.
         } else {
-            trainingResults.add(newResult);
-            return false;
+            isNewBestTime = false;
         }
+        trainingResults.add(newResult);
+        return isNewBestTime;
     }
 }
 
