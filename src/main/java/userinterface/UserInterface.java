@@ -610,7 +610,7 @@ public class UserInterface {
     public CompetitiveSwimmer selectCompetitiveSwimmer() {
         while (true) {
             System.out.println("""
-                    === Find konkurrencesvømmer ===
+                    \n=== Find konkurrencesvømmer ===
                     1. Søg på navn.
                     2. Søg på medlemsnummer
                     0. Tilbage""");
@@ -618,7 +618,7 @@ public class UserInterface {
 
             switch (choice) {
                 case 1 -> {
-                    System.out.print("Indtast navn: ");
+                    System.out.print("\nIndtast navn: ");
                     String name = scanner.nextLine();
 
                     ArrayList<Member> matches = controller.searchMembers(name);
@@ -634,14 +634,14 @@ public class UserInterface {
                         // Vi udskriver navnene, så brugeren kan vælge
                         int counter = 1;
                         for (Member match : matches) {
-                            System.out.println(counter + ". " + match.getName());
+                            System.out.println(counter + ". " + match.getName() + " (" + match.getMemberId()+ ")");
                             counter++;
                         }
 
                         int nameChoice;
 
                         while (true) {
-                            nameChoice = readInt("Vælg det korrekte navn");
+                            nameChoice = readInt("\nVælg det korrekte navn: ");
 
                             if (nameChoice >= 1 && nameChoice <= matches.size()) {
                                 break;
@@ -670,7 +670,7 @@ public class UserInterface {
                 }
 
                 case 2 -> {
-                    int memberID = readInt("Indtast medlemsnummer: ");
+                    int memberID = readInt("\nIndtast medlemsnummer: ");
 
                     Member selectedMember = controller.findMemberById(memberID);
 
@@ -710,6 +710,7 @@ public class UserInterface {
 
         for (Discipline discipline : disciplines) {
             System.out.println(counter + ". " + discipline);
+            counter++;
         }
 
         int choice = readInt("Vælg disciplin: ");

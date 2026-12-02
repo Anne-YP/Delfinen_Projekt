@@ -1,2 +1,3 @@
 name;dateOfBirth;memberId;isActive;isCompetitive;quotaPaid
 Hanne Petersen;2009-01-20;1000;true;true;false
+Hanne Hansen;1986-02-28;1001;true;true;false
