@@ -1,5 +1,7 @@
 package datasource;
 
+import domain_model.CompetitiveSwimmer;
+import domain_model.Discipline;
 import domain_model.Member;
 
 import java.io.File;
@@ -20,7 +22,7 @@ public class FileHandler {
 
     private final String fileName;
     private int skippedLineCount;
-    private static final String HEADER = "name;dateOfBirth;memberId;isActive;isCompetitive;quotaPaid";
+    private static final String HEADER = "name;dateOfBirth;memberId;isActive;isCompetitive;quotaPaid;disciplines";
 
 
     // === Constructor (String fileName) ===
@@ -64,8 +66,22 @@ public class FileHandler {
         String isActive = String.valueOf(member.isActive());
         String isCompetitive = String.valueOf(member.isCompetitive());
         String quotaPaid = String.valueOf(member.isQuotaPaid());
+        String disciplines = ""; // Starter tom, da ikke alle har discipliner.
 
-        return String.join(";", name, dateOfBirth, memberId, isActive, isCompetitive, quotaPaid);
+        // Vi undersøger om medlemmet er konkurrencesvømmer
+        if (member instanceof CompetitiveSwimmer swimmer) {
+            ArrayList<Discipline> swimmerDisciplines = swimmer.getDisciplines(); // Vi henter svømmerens discipliner
+
+            for (Discipline discipline : swimmerDisciplines) { // Vi gennemgår disciplinerne én ad gangen
+                disciplines += discipline.name() + ","; // Vi henter enum-navnene og tilføjer komma imellem
+            }
+
+            if (!disciplines.isEmpty()) {
+                disciplines = disciplines.substring(0, disciplines.length() -1); // Vi fjerner det sidste overflødige komma
+            }
+        }
+
+        return String.join(";", name, dateOfBirth, memberId, isActive, isCompetitive, quotaPaid, disciplines);
     }
 
 
@@ -132,7 +148,7 @@ public class FileHandler {
     static Member parseMember(String line) {
         String[] fields = line.split(";", -1);
 
-        if (fields.length != 6) {
+        if (fields.length != 7) {
             return null;
         }
 
@@ -144,9 +160,11 @@ public class FileHandler {
             boolean isCompetitive = Boolean.parseBoolean(fields[4]);
             boolean quotaPaid = Boolean.parseBoolean(fields[5]);
 
-            return new Member(name, dateOfBirth, memberId, isActive, isCompetitive, quotaPaid);
-            // public Member (String name, LocalDate dateOfBirth, int memberId, boolean isActive, boolean isCompetitive, AgeGroup ageGroup) {
-
+            if (isCompetitive) {
+                return new CompetitiveSwimmer(name, dateOfBirth, memberId, isActive, isCompetitive, new ArrayList<>(), 0);
+            } else {
+                return new Member(name, dateOfBirth, memberId, isActive, isCompetitive, quotaPaid);
+            }
         } catch (DateTimeException | IllegalArgumentException e) {
             return null;
         }

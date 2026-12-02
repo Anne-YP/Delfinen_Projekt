@@ -1,4 +1,5 @@
-name;dateOfBirth;memberId;isActive;isCompetitive;quotaPaid
-Hanne Petersen;2009-01-20;1000;true;true;false
-Hanne Hansen;1986-02-28;1001;true;true;false
+name;dateOfBirth;memberId;isActive;isCompetitive;quotaPaid;disciplines
+Hanne Petersen;2009-01-20;1000;true;true;false;
+Hanne Hansen;1986-02-28;1001;true;true;false;
+Jens Jensen;2010-09-12;1002;true;true;false;BUTTERFLY,BACKCRAWL
 Mikkel Hansen;2000-04-19;1002;true;true;false

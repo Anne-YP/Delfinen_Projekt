@@ -42,6 +42,6 @@ private ArrayList<Discipline> disciplines;
                     disciplinesText.length() - 2,
                     disciplinesText.length());
         }
-        return super.toString() + "Discipliner: " + disciplinesText + "\n";
+        return super.toString() + "\nDiscipliner: " + disciplinesText + "\n";
     }
 }
