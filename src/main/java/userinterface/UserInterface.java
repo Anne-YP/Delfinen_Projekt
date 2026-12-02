@@ -304,6 +304,7 @@ public class UserInterface {
         ArrayList<Member> members = controller.getMembers();
         for (Member m : members) {
             System.out.println(m);
+            System.out.println("--------------------------");
         }
         if (members.isEmpty()) {
             System.out.println("Ingen medlemmer oprettet.");
