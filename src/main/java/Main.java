@@ -20,6 +20,7 @@ public class Main {
         Controller controller = new Controller(memberAdministration, quotaAdministration, trainingAdministration);
 
         controller.loadMembers();
+        controller.loadTrainingResult();
 
         UserInterface ui = new UserInterface(controller);
 

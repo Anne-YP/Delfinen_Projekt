@@ -2,6 +2,7 @@ package domain_model;
 
 import datasource.FileHandler;
 
+import java.io.FileNotFoundException;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -50,7 +51,7 @@ public class TrainingAdministration {
     }
 
     // Metoden returnerer true hvis den nye tid er bedre end en foregående tid, og false hvis ikke.
-    public boolean registerTrainingTime(CompetitiveSwimmer swimmer, Discipline discipline, Duration time, LocalDate date) {
+    public boolean registerTrainingTime(CompetitiveSwimmer swimmer, Discipline discipline, Duration time, LocalDate date) throws FileNotFoundException {
         TrainingResult newResult = new TrainingResult(swimmer, discipline, time, date);
         TrainingResult bestResult = findBestTrainingResult(swimmer, discipline);
 
@@ -60,15 +61,24 @@ public class TrainingAdministration {
         if (bestResult == null) {
             isNewBestTime = true;
 
-        // Ellers tester vi, om det nye resultat er bedre end det gamle bedste resultat.
+            // Ellers tester vi, om det nye resultat er bedre end det gamle bedste resultat.
         } else if (bestResult.getTime().compareTo(newResult.getTime()) > 0) {
             isNewBestTime = true;
 
-        // Hvis ikke, tilføjes det nye resultat, men det gamle resultat forbliver rekorden.
+            // Hvis ikke, tilføjes det nye resultat, men det gamle resultat forbliver rekorden.
         } else {
             isNewBestTime = false;
         }
         trainingResults.add(newResult);
+        fileHandler.saveTrainingResults(trainingResults);
         return isNewBestTime;
+    }
+
+    public void loadTrainingResults() {
+        try {
+            trainingResults = fileHandler.loadTrainingResults(memberAdministration.getMembers());
+        } catch (FileNotFoundException e) {
+            trainingResults = new ArrayList<>();
+        }
     }
 }

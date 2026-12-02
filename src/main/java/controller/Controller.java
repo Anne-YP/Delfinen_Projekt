@@ -79,7 +79,11 @@ public class Controller {
         return trainingAdministration.getTrainingTeams(ageGroup);
     }
 
-    public boolean registerTrainingTime(CompetitiveSwimmer swimmer, Discipline discipline, Duration time, LocalDate date) {
+    public boolean registerTrainingTime(CompetitiveSwimmer swimmer, Discipline discipline, Duration time, LocalDate date) throws FileNotFoundException {
         return trainingAdministration.registerTrainingTime(swimmer, discipline, time, date);
+    }
+
+    public void loadTrainingResult() throws FileNotFoundException {
+        trainingAdministration.loadTrainingResults();
     }
 }

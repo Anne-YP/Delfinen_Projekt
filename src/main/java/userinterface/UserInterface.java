@@ -3,6 +3,7 @@ package userinterface;
 import controller.Controller;
 import domain_model.*;
 import jdk.jshell.SourceCodeAnalysis;
+import org.w3c.dom.ls.LSOutput;
 
 import java.io.FileNotFoundException;
 import java.time.Duration;
@@ -507,7 +508,7 @@ public class UserInterface {
 
         while (running) {
             System.out.println("""
-                    === Vælg hold ===
+                    \n=== Vælg hold ===
                     1. Junior
                     2. Senior
                     0. Tilbage""");
@@ -536,24 +537,24 @@ public class UserInterface {
         if (discipline == null) {
             return;
         }
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy").withResolverStyle(ResolverStyle.STRICT);
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-uuuu").withResolverStyle(ResolverStyle.STRICT);
 
         LocalDate date = null;
 
         while (date == null) {
-            System.out.print("Indtast tidspunktet for træningstiden (dd-MM-yyyy): ");
+            System.out.print("\nIndtast tidspunktet for træningstiden (dd-MM-yyyy): ");
             String dateInput = scanner.nextLine().trim();
 
             try {
                 date = LocalDate.parse(dateInput, formatter);
 
                 if (date.isAfter(LocalDate.now())) {
-                    System.out.println("Datoen må ikke være i fremtiden");
+                    System.out.println("\nDatoen må ikke være i fremtiden");
                     date = null;
                 }
 
             } catch (DateTimeParseException e) {
-                System.out.println("Ugyldig dato, prøv igen. ");
+                System.out.println("\nUgyldig dato, prøv igen. ");
             }
         }
 
@@ -575,7 +576,7 @@ public class UserInterface {
          */
 
             if (!timeInput.matches("\\d+:\\d{2}\\.\\d{2}")) {
-                System.out.println("Ugyldigt tidsformat. Benyt mm:ss.hh.");
+                System.out.println("\nUgyldigt tidsformat. Benyt mm:ss.hh.");
                 continue;
             }
 
@@ -588,23 +589,28 @@ public class UserInterface {
                 hundredths = Integer.parseInt(timeParts[1]);
 
             } catch (NumberFormatException e) {
-                System.out.println("Den indtastede tid er ikke gyldig");
+                System.out.println("\nDen indtastede tid er ikke gyldig");
                 continue;
             }
 
             if (seconds > 59) {
-                System.out.println("Sekunder skal være mellem 00 og 59");
+                System.out.println("\nSekunder skal være mellem 00 og 59");
                 continue;
             }
 
             time = Duration.ofMinutes(minutes).plusSeconds(seconds).plusMillis(hundredths * 10L);
         }
 
-        boolean isNewBestTime = controller.registerTrainingTime(swimmer, discipline, time, date);
-        if (isNewBestTime) {
-            System.out.println("Den nye træningstid er ny rekord inden for disciplinen!");
-        } else {
-            System.out.println("Den nye træningstid er ikke rekord, men er registreret");
+        try {
+            boolean isNewBestTime = controller.registerTrainingTime(swimmer, discipline, time, date);
+
+            if (isNewBestTime) {
+                System.out.println("\nDen nye træningstid er ny personlig rekord inden for disciplinen!");
+            } else {
+                System.out.println("\nTræningstiden er registreret, men ikke ny rekord");
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println("Fejl: Træningstiden kunne ikke gemmes");
         }
     }
 
@@ -709,12 +715,15 @@ public class UserInterface {
 
         int counter = 1;
 
+        System.out.println();
+        System.out.println("Vælg disciplin:");
+
         for (Discipline discipline : disciplines) {
             System.out.println(counter + ". " + discipline);
             counter++;
         }
 
-        int choice = readInt("Vælg disciplin: ");
+        int choice = readInt("Valg: ");
         return disciplines.get(choice - 1);
     }
 }

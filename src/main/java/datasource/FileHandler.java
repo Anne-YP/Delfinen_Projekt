@@ -8,9 +8,12 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.PrintStream;
 import java.time.DateTimeException;
+import java.time.Duration;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Scanner;
+
+import domain_model.TrainingResult;
 
 
 public class FileHandler {
@@ -22,7 +25,8 @@ public class FileHandler {
 
     private final String fileName;
     private int skippedLineCount;
-    private static final String HEADER = "name;dateOfBirth;memberId;isActive;isCompetitive;quotaPaid;disciplines";
+    private static final String MEMBER_HEADER = "name;dateOfBirth;memberId;isActive;isCompetitive;quotaPaid;disciplines";
+    private static final String TRAINING_HEADER = "memberID;discipline;time;date";
 
 
     // === Constructor (String fileName) ===
@@ -43,15 +47,14 @@ public class FileHandler {
 
     public void saveMembers(ArrayList<Member> members) throws FileNotFoundException {
         PrintStream output = new PrintStream(fileName);
-        output.println(HEADER);
+        output.println(MEMBER_HEADER);
 
         for (Member member : members) {
-            output.println(toCsvLine(member));
+            output.println(memberToCsvLine(member));
         }
 
         output.close();
     }
-
 
 
     // 2) === Metode til at omskrive objekt til CSV linje ===
@@ -59,7 +62,7 @@ public class FileHandler {
     // String name = member.getName(); ... getters ...
     // return String.join(";", name....)
 
-    private String toCsvLine(Member member) {
+    private String memberToCsvLine(Member member) {
         String name = member.getName();
         String dateOfBirth = String.valueOf(member.getDateOfBirth());
         String memberId = String.valueOf(member.getMemberId());
@@ -77,7 +80,7 @@ public class FileHandler {
             }
 
             if (!disciplines.isEmpty()) {
-                disciplines = disciplines.substring(0, disciplines.length() -1); // Vi fjerner det sidste overflødige komma
+                disciplines = disciplines.substring(0, disciplines.length() - 1); // Vi fjerner det sidste overflødige komma
             }
         }
 
@@ -110,8 +113,7 @@ public class FileHandler {
 
         if (scanner.hasNextLine()) {
             scanner.nextLine();
-        }
-        else {
+        } else {
             return members;
         }
 
@@ -121,8 +123,7 @@ public class FileHandler {
 
             if (member != null) {
                 members.add(member);
-            }
-            else {
+            } else {
                 skippedLineCount++;
             }
         }
@@ -159,9 +160,18 @@ public class FileHandler {
             boolean isActive = Boolean.parseBoolean(fields[3]);
             boolean isCompetitive = Boolean.parseBoolean(fields[4]);
             boolean quotaPaid = Boolean.parseBoolean(fields[5]);
+            ArrayList<Discipline> disciplines = new ArrayList<>();
+
+            if (!fields[6].isEmpty()) {
+                String[] disciplineFields = fields[6].split(",");
+
+                for (String discipline : disciplineFields) {
+                    disciplines.add(Discipline.valueOf(discipline)); // Vi omdanner teksten til den tilsvarende enum-værdi og tilføjer den til listen
+                }
+            }
 
             if (isCompetitive) {
-                return new CompetitiveSwimmer(name, dateOfBirth, memberId, isActive, isCompetitive, new ArrayList<>(), 0);
+                return new CompetitiveSwimmer(name, dateOfBirth, memberId, isActive, isCompetitive, disciplines, 0);
             } else {
                 return new Member(name, dateOfBirth, memberId, isActive, isCompetitive, quotaPaid);
             }
@@ -177,4 +187,94 @@ public class FileHandler {
     public int getSkippedLineCount() {
         return skippedLineCount;
     }
+
+    public void saveTrainingResults(ArrayList<TrainingResult> trainingResults) throws FileNotFoundException {
+        try (PrintStream output = new PrintStream(fileName)) {
+
+            output.println(TRAINING_HEADER);
+
+            for (TrainingResult result : trainingResults) {
+                output.println(trainingToCSVLine(result));
+            }
+        }
+    }
+
+    public String trainingToCSVLine(TrainingResult result) {
+       /*
+       Jeg vælger kun at gemme memberID og ikke navn osv.,
+       da de oplysninger allerede er gemt i members.csv og vi
+       gerne vil undgå at have samme oplysninger flere steder.
+        */
+
+        String memberID = String.valueOf(result.getSwimmer().getMemberId());
+        String discipline = result.getDiscipline().name();
+        String time = String.valueOf(result.getTime().toMillis());
+        String date = result.getDate().toString();
+
+        return String.join(";", memberID, discipline, time, date);
+    }
+
+    /*
+    Metoden herunder skal have ArrayList<Member> som parameter,
+    da TrainingResult-konstruktøren forventer et CompetitiveSwimmer-objekt,
+    men når vi læser fra CSV-filen får vi kun medlemsnummeret og skal
+    derfor slå selve medlemmet op i medlemslisten.
+     */
+
+    public ArrayList<TrainingResult> loadTrainingResults(ArrayList<Member> members) throws FileNotFoundException {
+        ArrayList<TrainingResult> trainingResults = new ArrayList<>();
+
+        skippedLineCount = 0;
+
+        try (Scanner scanner = new Scanner(new File(fileName))) {
+
+            if (scanner.hasNextLine()) {
+                scanner.nextLine();
+            } else {
+                return trainingResults;
+            }
+
+            while (scanner.hasNextLine()) {
+                String line = scanner.nextLine();
+
+                TrainingResult result = parseTrainingResult(line, members);
+
+                if (result != null) {
+                    trainingResults.add(result);
+                } else {
+                    skippedLineCount++;
+                }
+            }
+        }
+        return trainingResults;
+    }
+
+    public TrainingResult parseTrainingResult(String line, ArrayList<Member> members) {
+        String[] fields = line.split(";", -1);
+
+        if (fields.length != 4) {
+            return null;
+        }
+
+        try {
+            int memberID = Integer.parseInt(fields[0]);
+            Discipline discipline = Discipline.valueOf(fields[1]);
+            Duration time = Duration.ofMillis(Long.parseLong(fields[2]));
+            LocalDate date = LocalDate.parse(fields[3]);
+
+
+            for (Member member : members) {
+                if (member.getMemberId() == memberID) {
+                    if (member instanceof CompetitiveSwimmer swimmer) {
+                        return new TrainingResult(swimmer, discipline, time, date);
+                    }
+                }
+            }
+            return null;
+
+        } catch (DateTimeException | IllegalArgumentException e) {
+            return null;
+        }
+    }
+
 }

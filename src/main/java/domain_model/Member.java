@@ -122,6 +122,6 @@ public class Member {
                 + "\nMedlemsnummer: " + memberId
                 + "\nAktiv/Passiv: " + ActiveMemberText
                 + "\nKonkurrencesvømmer: " + CompetitiveMemberText
-                + "\nHoldtype: " + ageGroup + "\n";
+                + "\nHoldtype: " + ageGroup;
     }
 }
