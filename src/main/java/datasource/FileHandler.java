@@ -46,14 +46,14 @@ public class FileHandler {
     // Husk at lukke PrintStream
 
     public void saveMembers(ArrayList<Member> members) throws FileNotFoundException {
-        PrintStream output = new PrintStream(fileName);
-        output.println(MEMBER_HEADER);
+        try(PrintStream output = new PrintStream(fileName)) {
+            output.println(MEMBER_HEADER);
 
-        for (Member member : members) {
-            output.println(memberToCsvLine(member));
+            for (Member member : members) {
+                output.println(memberToCsvLine(member));
+            }
+
         }
-
-        output.close();
     }
 
 
@@ -108,26 +108,27 @@ public class FileHandler {
 
     public ArrayList<Member> loadMembers() throws FileNotFoundException {
         ArrayList<Member> members = new ArrayList<>();
-        Scanner scanner = new Scanner(new File(fileName));
+
         skippedLineCount = 0;
 
-        if (scanner.hasNextLine()) {
-            scanner.nextLine();
-        } else {
-            return members;
-        }
-
-        while (scanner.hasNextLine()) {
-            String line = scanner.nextLine();
-            Member member = parseMember(line);
-
-            if (member != null) {
-                members.add(member);
+        try (Scanner scanner = new Scanner(new File(fileName))) {
+            if (scanner.hasNextLine()) {
+                scanner.nextLine();
             } else {
-                skippedLineCount++;
+                return members;
+            }
+
+            while (scanner.hasNextLine()) {
+                String line = scanner.nextLine();
+                Member member = parseMember(line);
+
+                if (member != null) {
+                    members.add(member);
+                } else {
+                    skippedLineCount++;
+                }
             }
         }
-        scanner.close();
         return members;
     }
 
