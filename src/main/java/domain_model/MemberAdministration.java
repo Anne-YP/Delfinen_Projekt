@@ -22,7 +22,6 @@ public class MemberAdministration {
         Member member;
         if (isCompetitive) {
             member = new CompetitiveSwimmer(name, dateOfBirth, nextMemberId, isActive, isCompetitive, disciplines, 0);
-
         } else {
             member = new Member(name, dateOfBirth, nextMemberId, isActive, isCompetitive);
         }
