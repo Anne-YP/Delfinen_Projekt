@@ -121,7 +121,7 @@ public class UserInterface {
             int treasurerChoice = readInt("\nValg: ");
 
             switch (treasurerChoice) {
-                // case 1 ->
+                case 1 -> showMemberQuota();
                 case 2 -> registerPayment();
                 // case 3 ->
                 case 4 -> showTotalExpectedIncome();
@@ -456,6 +456,21 @@ public class UserInterface {
 
         System.out.println("\n=== Forventet samlet kontingentindtægt ===");
         System.out.println("Samlet årlig kontingentindtægt: " + totalIncome + " kr.");
+    }
+
+    private void showMemberQuota() {
+        int memberId = readInt("Indtast medlemsnummer: ");
+
+        Member member = controller.findMemberById(memberId);
+
+        if(member == null) {
+            System.out.println("Medlem ikke fundet.");
+            return;
+        }
+
+        int quota = controller.calculateQuota(memberId);
+
+        System.out.println("Årligt kontingent: " + quota + " kr.");
     }
 
     private void registerPayment() {
