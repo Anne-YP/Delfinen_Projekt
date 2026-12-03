@@ -17,6 +17,7 @@ import java.util.Scanner;
 public class UserInterface {
     private Scanner scanner = new Scanner(System.in);
     private Controller controller;
+    private DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-uuuu");
 
     public UserInterface(Controller controller) {
         this.controller = controller;
@@ -172,7 +173,6 @@ public class UserInterface {
         }
 
         LocalDate dateOfBirth = null;
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
         while (dateOfBirth == null) {
             System.out.println("Indtast fødselsdato. (dd-mm-yyyy): ");
             String input = scanner.nextLine();
@@ -360,7 +360,6 @@ public class UserInterface {
 
         System.out.println("Nuværende fødselsdato: " + selectedMember.getDateOfBirth());
         boolean newDateOfBirthInput = false;
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
         while (!newDateOfBirthInput) {
             System.out.print("Indtast ny fødselsdato (tryk 'Enter' for at beholde nuværende fødselsdato): ");
             String newDateOfBirthText = scanner.nextLine();
@@ -537,7 +536,6 @@ public class UserInterface {
         if (discipline == null) {
             return;
         }
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-uuuu").withResolverStyle(ResolverStyle.STRICT);
 
         LocalDate date = null;
 
@@ -725,6 +723,26 @@ public class UserInterface {
 
         int choice = readInt("Valg: ");
         return disciplines.get(choice - 1);
+    }
+
+    public void registerCompetitionTime() {
+        CompetitiveSwimmer swimmer = selectCompetitiveSwimmer();
+        if (swimmer == null) {
+            return;
+        }
+        Discipline discipline = selectDiscipline(swimmer);
+        if (discipline == null) {
+            return;
+        }
+
+        // Indtast stævne navn og dato -> CompetitionAdministration opretter stævne og tilføjer til Arraylist (gennem Controller)
+        // Indtaste placering og tid -> CompetitionAdministration opretter
+        // Opret stævneresultat m. Stævne-objekt (navn og dato), swimmer, discipline, placement
+        //
+    }
+
+    public Competition createCompetition(String name, LocalDate date) {
+
     }
 }
 
