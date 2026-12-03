@@ -2,15 +2,12 @@ package userinterface;
 
 import controller.Controller;
 import domain_model.*;
-import jdk.jshell.SourceCodeAnalysis;
-import org.w3c.dom.ls.LSOutput;
 
 import java.io.FileNotFoundException;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
-import java.time.format.ResolverStyle;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -79,7 +76,7 @@ public class UserInterface {
             try {
                 return Integer.parseInt(input);
             } catch (NumberFormatException e) {
-                System.out.println("Ugyldigt input. Indtast venligst et heltal.");
+                System.out.println("Ugyldigt input. Indtast venligst et heltal.\n");
             }
         }
     }
@@ -149,7 +146,7 @@ public class UserInterface {
             switch (coachChoice) {
                 case 1 -> selectTrainingTeam();
                 case 2 -> registerTrainingTime();
-                // case 3 -> registerCompetitionResult()
+                case 3 -> registerCompetitionResult();
                 // case 4 -> findCompetitiveSwimmerResults()
                 // case 5 -> printTopFiveDisciplineAndTeam()
                 case 0 -> running = false;
@@ -537,67 +534,9 @@ public class UserInterface {
             return;
         }
 
-        LocalDate date = null;
+        LocalDate date = readDate();
 
-        while (date == null) {
-            System.out.print("\nIndtast tidspunktet for træningstiden (dd-MM-yyyy): ");
-            String dateInput = scanner.nextLine().trim();
-
-            try {
-                date = LocalDate.parse(dateInput, formatter);
-
-                if (date.isAfter(LocalDate.now())) {
-                    System.out.println("\nDatoen må ikke være i fremtiden");
-                    date = null;
-                }
-
-            } catch (DateTimeParseException e) {
-                System.out.println("\nUgyldig dato, prøv igen. ");
-            }
-        }
-
-        int minutes;
-        int seconds;
-        int hundredths;
-        Duration time = null;
-
-        while (time == null) {
-            System.out.print("Indtast den nye træningstid (mm:ss.hh): ");
-            String timeInput = scanner.nextLine().trim();
-
-        /* FORKLARING AF VALIDERING:
-        \\d+ = et eller flere cifre.
-        : = et kolon.
-        \\d{2} = præcis to cifre.
-        \\. = et punktum.
-        \\d{2} = præcis to cifre.
-         */
-
-            if (!timeInput.matches("\\d+:\\d{2}\\.\\d{2}")) {
-                System.out.println("\nUgyldigt tidsformat. Benyt mm:ss.hh.");
-                continue;
-            }
-
-            String[] parts = timeInput.split(":");
-            String[] timeParts = parts[1].split("\\.");
-
-            try {
-                minutes = Integer.parseInt(parts[0]);
-                seconds = Integer.parseInt(timeParts[0]);
-                hundredths = Integer.parseInt(timeParts[1]);
-
-            } catch (NumberFormatException e) {
-                System.out.println("\nDen indtastede tid er ikke gyldig");
-                continue;
-            }
-
-            if (seconds > 59) {
-                System.out.println("\nSekunder skal være mellem 00 og 59");
-                continue;
-            }
-
-            time = Duration.ofMinutes(minutes).plusSeconds(seconds).plusMillis(hundredths * 10L);
-        }
+        Duration time = readSwimmingTime();
 
         try {
             boolean isNewBestTime = controller.registerTrainingTime(swimmer, discipline, time, date);
@@ -639,7 +578,7 @@ public class UserInterface {
                         // Vi udskriver navnene, så brugeren kan vælge
                         int counter = 1;
                         for (Member match : matches) {
-                            System.out.println(counter + ". " + match.getName() + " (" + match.getMemberId()+ ")");
+                            System.out.println(counter + ". " + match.getName() + " (" + match.getMemberId() + ")");
                             counter++;
                         }
 
@@ -711,18 +650,30 @@ public class UserInterface {
     public Discipline selectDiscipline(CompetitiveSwimmer swimmer) {
         ArrayList<Discipline> disciplines = swimmer.getDisciplines();
 
-        int counter = 1;
-
         System.out.println();
-        System.out.println("Vælg disciplin:");
 
-        for (Discipline discipline : disciplines) {
-            System.out.println(counter + ". " + discipline);
-            counter++;
+        while (true) {
+            int counter = 1;
+
+            System.out.println("Vælg disciplin:");
+
+            for (Discipline discipline : disciplines) {
+                System.out.println(counter + ". " + discipline);
+                counter++;
+            }
+
+            System.out.println("0. Tilbage");
+
+            int choice = readInt("Valg: ");
+
+            if (choice == 0) {
+                return null;
+            }
+            if (choice >= 1 && choice <= disciplines.size()) {
+                return disciplines.get(choice - 1);
+            }
+            System.out.println("Ugyldigt valg, prøv igen");
         }
-
-        int choice = readInt("Valg: ");
-        return disciplines.get(choice - 1);
     }
 
     public void registerCompetitionResult() {
@@ -735,14 +686,107 @@ public class UserInterface {
             return;
         }
 
-        // Indtast stævne navn og dato -> CompetitionAdministration opretter stævne og tilføjer til Arraylist (gennem Controller)
-        // Indtaste placering og tid -> CompetitionAdministration opretter
-        // Opret stævneresultat m. Stævne-objekt (navn og dato), swimmer, discipline, placement
-        //
+        String name = "";
+
+        while (name.isBlank()) {
+            System.out.print("Indtast navnet på stævnet: ");
+            name = scanner.nextLine().trim();
+
+            if (name.isBlank()) {
+                System.out.println("Stævnets navn må ikke være tomt");
+            }
+        }
+
+        int ranking = 0;
+
+        while (ranking == 0) {
+            System.out.print("Indtast svømmerens rangering: ");
+            try {
+                ranking = Integer.parseInt(scanner.nextLine());
+
+                if (ranking <= 0) {
+                    System.out.println("Rangeringen skal være større end 0. Prøv igen.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Ugyldigt input. Indtast et heltal. Prøv igen.\n");
+            }
+        }
+
+        Duration time = readSwimmingTime();
+        LocalDate date = readDate();
+
+        Competition competition = controller.getOrCreateCompetition(name, date);
+
+        try {
+            controller.registerCompetitionResult(swimmer, discipline, time, competition, ranking);
+            System.out.println("\nResultatet er registreret!");
+        } catch (FileNotFoundException e) {
+            System.out.println("Fejl: Resultat kunne ikke gemmes.");
+        }
     }
 
-    public Competition createCompetition(String name, LocalDate date) {
-       // controller.registerCompetitionResult();
+    public void showCompetitiveSwimmerResult() {
+        // skal vise den valgte svømmers resultater
+    }
+
+    private Duration readSwimmingTime() {
+        int minutes;
+        int seconds;
+        int hundredths;
+        Duration time = null;
+
+        while (time == null) {
+            System.out.print("Indtast den nye svømmetid (mm:ss.hh): ");
+            String timeInput = scanner.nextLine().trim();
+
+            if (!timeInput.matches("\\d+:\\d{2}\\.\\d{2}")) {
+                System.out.println("\nUgyldigt tidsformat. Benyt mm:ss.hh.");
+                continue;
+            }
+
+            String[] parts = timeInput.split(":");
+            String[] timeParts = parts[1].split("\\.");
+
+            try {
+                minutes = Integer.parseInt(parts[0]);
+                seconds = Integer.parseInt(timeParts[0]);
+                hundredths = Integer.parseInt(timeParts[1]);
+
+            } catch (NumberFormatException e) {
+                System.out.println("\nDen indtastede tid er ikke gyldig");
+                continue;
+            }
+
+            if (seconds > 59) {
+                System.out.println("\nSekunder skal være mellem 00 og 59");
+                continue;
+            }
+
+            time = Duration.ofMinutes(minutes).plusSeconds(seconds).plusMillis(hundredths * 10L);
+        }
+        return time;
+    }
+
+    private LocalDate readDate() {
+        LocalDate date = null;
+
+        while (date == null) {
+            System.out.print("Indtast dato (dd-MM-yyyy): ");
+            String dateInput = scanner.nextLine().trim();
+
+            try {
+                date = LocalDate.parse(dateInput, formatter);
+
+                if (date.isAfter(LocalDate.now())) {
+                    System.out.println("\nDatoen må ikke være i fremtiden");
+                    date = null;
+                }
+
+            } catch (DateTimeParseException e) {
+                System.out.println("\nUgyldig dato, prøv igen. ");
+            }
+        }
+        return date;
     }
 }
 

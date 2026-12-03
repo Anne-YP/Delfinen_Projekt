@@ -24,7 +24,7 @@ public class Main {
 
         controller.loadMembers();
         controller.loadTrainingResult();
-        // controller.loadCompetitionResults();
+        controller.loadCompetitionResults();
 
         UserInterface ui = new UserInterface(controller);
 

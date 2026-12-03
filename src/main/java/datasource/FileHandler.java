@@ -5,6 +5,7 @@ import domain_model.*;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.PrintStream;
+import java.lang.reflect.Array;
 import java.time.DateTimeException;
 import java.time.Duration;
 import java.time.LocalDate;
@@ -13,20 +14,11 @@ import java.util.Scanner;
 
 
 public class FileHandler {
-
-    // === Attributter ===
-    // HEADER
-    // String fileName
-    // int skippedLineCount
-
     private final String fileName;
     private int skippedLineCount;
     private static final String MEMBER_HEADER = "name;dateOfBirth;memberId;isActive;isCompetitive;quotaPaid;disciplines";
     private static final String TRAINING_HEADER = "memberID;discipline;time;date";
-    private static final String COMPETITION_HEADER = "competitionName;competitionDate;memberID;discipline;placement;time";
-
-    // === Constructor (String fileName) ===
-    // skippedLineCount = 0;
+    private static final String COMPETITION_HEADER = "competitionName;competitionDate;memberID;discipline;ranking;time";
 
     public FileHandler(String fileName) {
         this.fileName = fileName;
@@ -274,13 +266,7 @@ public class FileHandler {
         }
     }
 
-    public ArrayList<CompetitionResult> loadCompetitionResults(ArrayList<Member> members, ArrayList<Competition> competitions) {
-        // opret en tom ArrayList<CompetitionResult>
-        // åbne competitions.csv
-        // springe HEADER over
-        // gennemløbe filens rækker
-        // oprette CompetitionResult for hver gyldig række
-        // returnér listen
+    public ArrayList<CompetitionResult> loadCompetitionResults(ArrayList<Member> members, ArrayList<Competition> competitions) throws FileNotFoundException {
         ArrayList<CompetitionResult> competitionResults = new ArrayList<>();
 
         skippedLineCount = 0;
@@ -295,7 +281,7 @@ public class FileHandler {
             while (scanner.hasNextLine()) {
                 String line = scanner.nextLine();
 
-                CompetitionResult result = parseCompetitionResult(line, members);
+                CompetitionResult result = parseCompetitionResult(line, members, competitions);
 
                 if (result != null) {
                     competitionResults.add(result);
@@ -305,5 +291,78 @@ public class FileHandler {
             }
         }
         return competitionResults;
+    }
+
+    public String competitionToCSVLine(CompetitionResult result) {
+        String competitionName = result.getCompetitionName();
+        String competitionDate = result.getDate().toString();
+        String memberID = String.valueOf(result.getSwimmer().getMemberId());
+        String discipline = result.getDiscipline().name();
+        String ranking = String.valueOf(result.getRanking());
+        String time = String.valueOf(result.getTime().toMillis());
+
+        return String.join(";", competitionName, competitionDate, memberID, discipline, ranking, time);
+    }
+
+    public void saveCompetitionResults(ArrayList<CompetitionResult> results) throws FileNotFoundException {
+        try (PrintStream output = new PrintStream(fileName)) {
+
+            output.println(COMPETITION_HEADER);
+
+            for (CompetitionResult result : results) {
+                output.println(competitionToCSVLine(result));
+            }
+        }
+    }
+
+    public CompetitionResult parseCompetitionResult(String line, ArrayList<Member> members, ArrayList<Competition> competitions) {
+        String[] fields = line.split(";", -1);
+
+        if (fields.length != 6) {
+            return null;
+        }
+
+        try {
+            String competitionName = fields[0];
+            LocalDate competitionDate = LocalDate.parse(fields[1]);
+            int memberID = Integer.parseInt(fields[2]);
+            Discipline discipline = Discipline.valueOf((fields[3]));
+            int ranking = Integer.parseInt(fields[4]);
+            Duration time = Duration.ofMillis(Long.parseLong(fields[5]));
+
+            // Vi sikrer at medlemmet både findes og er konkurrencesvømmer:
+            CompetitiveSwimmer swimmer = null;
+
+            for (Member member : members) {
+                if (member.getMemberId() == memberID && member instanceof CompetitiveSwimmer) {
+                    swimmer = (CompetitiveSwimmer) member;
+                    break;
+                }
+            }
+            if (swimmer == null) {
+                return null;
+            }
+
+            // Vi gennemløber listen af stævner og leder efter et stævne med samme navn og dato.
+            // Dette er vigtigt, da flere medlemmer kan have deltaget i samme stævne, og de alle skal referere til samme Competition-objekt.
+            Competition competition = null;
+
+            for (Competition exsitstingCompetition : competitions) {
+                if (exsitstingCompetition.getCompetitionName().equalsIgnoreCase(competitionName)) {
+                    competition = exsitstingCompetition;
+                    break;
+                }
+            }
+
+            if (competition == null) {
+                competition = new Competition(competitionName, competitionDate);
+                competitions.add(competition);
+            }
+
+            return new CompetitionResult(swimmer, discipline, time, competition, ranking);
+        } catch (DateTimeException |
+                 IllegalArgumentException e) {
+            return null;
+        }
     }
 }

@@ -3,12 +3,9 @@ package controller;
 import domain_model.*;
 
 import java.io.FileNotFoundException;
-import java.lang.reflect.Array;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.util.ArrayList;
-
-import userinterface.UserInterface;
 
 public class Controller {
     private MemberAdministration memberAdministration;
@@ -89,7 +86,19 @@ public class Controller {
         trainingAdministration.loadTrainingResults();
     }
 
-    public boolean registerCompetitionResult() {
-        // return trainingAdministration.registerCompetitionResult();
+    public void registerCompetitionResult(CompetitiveSwimmer swimmer, Discipline discipline, Duration time, Competition competition, int placement) throws FileNotFoundException {
+        competitionAdministration.registerCompetitionResult(swimmer, discipline, time, competition, placement);
+    }
+
+    public void loadCompetitionResults() {
+        competitionAdministration.loadCompetitionResults();
+    }
+
+    public ArrayList<CompetitionResult> getCompetitionResults(CompetitiveSwimmer swimmer) {
+        return competitionAdministration.getCompetitionResults(swimmer);
+    }
+
+    public Competition getOrCreateCompetition(String name, LocalDate date) {
+        return competitionAdministration.getOrCreateCompetition(name, date);
     }
 }

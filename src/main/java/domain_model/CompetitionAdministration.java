@@ -24,7 +24,7 @@ public class CompetitionAdministration {
     // Opretter stævnet, hvis det ikke findes
     // Returnerer stævneobjektet
 
-    public Competition getOrCreateCompetition(String name, LocalDate date) throws FileNotFoundException {
+    public Competition getOrCreateCompetition(String name, LocalDate date) {
         for (Competition competition : competitions) {
             if (competition.getCompetitionName().equalsIgnoreCase(name.trim()) && competition.getCompetitionDate().equals(date)) {
                 return competition;
@@ -42,14 +42,26 @@ public class CompetitionAdministration {
     public void registerCompetitionResult(CompetitiveSwimmer swimmer, Discipline discipline, Duration time, Competition competition, int placement) throws FileNotFoundException {
         CompetitionResult result = new CompetitionResult(swimmer, discipline, time, competition, placement);
         competitionResults.add(result);
-        // fileHandler.saveCompetitionResults(competitionResults);...
+        fileHandler.saveCompetitionResults(competitionResults);
     }
 
     public void loadCompetitionResults() {
         try {
-            competitionResults = fileHandler.loadCompetitionResults();
+            competitionResults = fileHandler.loadCompetitionResults(memberAdministration.getMembers(), competitions);
         } catch (FileNotFoundException e) {
             competitionResults = new ArrayList<>();
         }
+    }
+
+    public ArrayList<CompetitionResult> getCompetitionResults(CompetitiveSwimmer swimmer) {
+        ArrayList<CompetitionResult> swimmerResult = new ArrayList<>();
+
+        // Vi bruger klassens competitionResults-attribut, som indeholder ALLE registrerede stævneresultater
+        for (CompetitionResult result : competitionResults) {
+            if (result.getSwimmer().equals(swimmer)) {
+                swimmerResult.add(result);
+            }
+        }
+        return swimmerResult;
     }
 }
