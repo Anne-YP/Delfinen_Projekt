@@ -147,7 +147,7 @@ public class UserInterface {
                 case 1 -> selectTrainingTeam();
                 case 2 -> registerTrainingTime();
                 case 3 -> registerCompetitionResult();
-                // case 4 -> findCompetitiveSwimmerResults()
+                case 4 -> showCompetitiveSwimmerResults();
                 // case 5 -> printTopFiveDisciplineAndTeam()
                 case 0 -> running = false;
                 default -> System.out.println("Ugyldigt valg.");
@@ -474,6 +474,8 @@ public class UserInterface {
         }
     }
 
+    // ==== COACH-MENU METODER ====
+
     public void showTrainingTeams(AgeGroup ageGroup) {
         System.out.println("=================");
         System.out.println("= " + ageGroup + " holdet =");
@@ -551,7 +553,100 @@ public class UserInterface {
         }
     }
 
-    public CompetitiveSwimmer selectCompetitiveSwimmer() {
+    public void registerCompetitionResult() {
+        CompetitiveSwimmer swimmer = selectCompetitiveSwimmer();
+        if (swimmer == null) {
+            return;
+        }
+        Discipline discipline = selectDiscipline(swimmer);
+        if (discipline == null) {
+            return;
+        }
+
+        String name = "";
+
+        while (name.isBlank()) {
+            System.out.print("Indtast navnet på stævnet: ");
+            name = scanner.nextLine().trim();
+
+            if (name.isBlank()) {
+                System.out.println("Stævnets navn må ikke være tomt");
+            }
+        }
+
+        int ranking = 0;
+
+        while (ranking == 0) {
+            System.out.print("Indtast svømmerens rangering: ");
+            try {
+                ranking = Integer.parseInt(scanner.nextLine());
+
+                if (ranking <= 0) {
+                    System.out.println("Rangeringen skal være større end 0. Prøv igen.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Ugyldigt input. Indtast et heltal. Prøv igen.\n");
+            }
+        }
+
+        Duration time = readSwimmingTime();
+        LocalDate date = readDate();
+
+        Competition competition = controller.getOrCreateCompetition(name, date);
+
+        try {
+            controller.registerCompetitionResult(swimmer, discipline, time, competition, ranking);
+            System.out.println("\nResultatet er registreret!");
+        } catch (FileNotFoundException e) {
+            System.out.println("Fejl: Resultat kunne ikke gemmes.");
+        }
+    }
+
+    public void showCompetitiveSwimmerResults() {
+        CompetitiveSwimmer swimmer = selectCompetitiveSwimmer();
+
+        if (swimmer == null) {
+            return;
+        }
+
+        ArrayList<TrainingResult> bestResultsDisciplines = controller.findBestResultsForDiscipline(swimmer);
+        ArrayList<CompetitionResult> competitionResults = controller.getCompetitionResults(swimmer);
+
+        System.out.println("==== RESULTATOVERSIGT ====");
+        System.out.println("Navn: " + swimmer.getName());
+        System.out.println("Medlemsnummer: " + swimmer.getMemberId());
+        System.out.println();
+        System.out.println("==== BEDSTE TRÆNINGSRESULTATER ====");
+
+        if (bestResultsDisciplines.isEmpty()) {
+            System.out.println("Der er ingen registrerede træningstider.");
+        } else {
+            for (TrainingResult trainingResult : bestResultsDisciplines) {
+                System.out.println("Disciplin: " + trainingResult.getDiscipline());
+                System.out.println("Bedste tid: " + formatDuration(trainingResult.getTime()));
+                System.out.println("Dato: " + trainingResult.getDate());
+                System.out.println();
+            }
+        }
+        System.out.println("==== STÆVNERESULTATER ====");
+
+        if (competitionResults.isEmpty()) {
+            System.out.println("Der er ingen registrerede stævneresultater");
+        } else {
+            for (CompetitionResult competitionResult : competitionResults) {
+                System.out.println("Stævne: " + competitionResult.getCompetitionName());
+                System.out.println("Dato: " + competitionResult.getDate());
+                System.out.println("Disciplin: " + competitionResult.getDiscipline().name());
+                System.out.println("Placering: " + competitionResult.getRanking());
+                System.out.println("Tid: " + formatDuration(competitionResult.getTime()));
+                System.out.println();
+            }
+        }
+    }
+
+// ===== COACH-MENU HJÆLPEMETODER ====
+
+    private CompetitiveSwimmer selectCompetitiveSwimmer() {
         while (true) {
             System.out.println("""
                     \n=== Find konkurrencesvømmer ===
@@ -638,7 +733,7 @@ public class UserInterface {
     }
 
     // Hjælpemetode til at tjekke, om Member er en CompetitiveSwimmer
-    public CompetitiveSwimmer checkCompetitiveSwimmer(Member member) {
+    private CompetitiveSwimmer checkCompetitiveSwimmer(Member member) {
         if (member instanceof CompetitiveSwimmer swimmer) {
             return swimmer;
         } else {
@@ -647,7 +742,7 @@ public class UserInterface {
         }
     }
 
-    public Discipline selectDiscipline(CompetitiveSwimmer swimmer) {
+    private Discipline selectDiscipline(CompetitiveSwimmer swimmer) {
         ArrayList<Discipline> disciplines = swimmer.getDisciplines();
 
         System.out.println();
@@ -674,59 +769,6 @@ public class UserInterface {
             }
             System.out.println("Ugyldigt valg, prøv igen");
         }
-    }
-
-    public void registerCompetitionResult() {
-        CompetitiveSwimmer swimmer = selectCompetitiveSwimmer();
-        if (swimmer == null) {
-            return;
-        }
-        Discipline discipline = selectDiscipline(swimmer);
-        if (discipline == null) {
-            return;
-        }
-
-        String name = "";
-
-        while (name.isBlank()) {
-            System.out.print("Indtast navnet på stævnet: ");
-            name = scanner.nextLine().trim();
-
-            if (name.isBlank()) {
-                System.out.println("Stævnets navn må ikke være tomt");
-            }
-        }
-
-        int ranking = 0;
-
-        while (ranking == 0) {
-            System.out.print("Indtast svømmerens rangering: ");
-            try {
-                ranking = Integer.parseInt(scanner.nextLine());
-
-                if (ranking <= 0) {
-                    System.out.println("Rangeringen skal være større end 0. Prøv igen.");
-                }
-            } catch (NumberFormatException e) {
-                System.out.println("Ugyldigt input. Indtast et heltal. Prøv igen.\n");
-            }
-        }
-
-        Duration time = readSwimmingTime();
-        LocalDate date = readDate();
-
-        Competition competition = controller.getOrCreateCompetition(name, date);
-
-        try {
-            controller.registerCompetitionResult(swimmer, discipline, time, competition, ranking);
-            System.out.println("\nResultatet er registreret!");
-        } catch (FileNotFoundException e) {
-            System.out.println("Fejl: Resultat kunne ikke gemmes.");
-        }
-    }
-
-    public void showCompetitiveSwimmerResult() {
-        // skal vise den valgte svømmers resultater
     }
 
     private Duration readSwimmingTime() {
@@ -787,6 +829,15 @@ public class UserInterface {
             }
         }
         return date;
+    }
+
+    // Formålet med denne metode er, at omdanne Duration til en tekststreng, så svømmetider kan vises i formatet mm:ss.hh fremfor Java's standardformat.
+    private String formatDuration(Duration duration) {
+        long minutes = duration.toMinutes();
+        long seconds = duration.toSecondsPart(); // returnerer den del der er sekunder
+        long hundredths = duration.toMillisPart() / 10; // returnerer den del der er millisekunder
+
+        return String.format("%02d:%02d.%02d", minutes, seconds, hundredths);
     }
 }
 

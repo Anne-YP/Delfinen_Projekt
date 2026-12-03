@@ -50,6 +50,19 @@ public class TrainingAdministration {
         return bestResult;
     }
 
+    public ArrayList<TrainingResult> findBestResultsForDiscipline(CompetitiveSwimmer swimmer) {
+        ArrayList<TrainingResult> bestResults = new ArrayList<>();
+
+        for (Discipline discipline : swimmer.getDisciplines()) {
+            TrainingResult result = findBestTrainingResult(swimmer, discipline);
+
+            if (result != null) {
+                bestResults.add(result);
+            }
+        }
+        return bestResults;
+    }
+
     // Metoden returnerer true hvis den nye tid er bedre end en foregående tid, og false hvis ikke.
     public boolean registerTrainingTime(CompetitiveSwimmer swimmer, Discipline discipline, Duration time, LocalDate date) throws FileNotFoundException {
         TrainingResult newResult = new TrainingResult(swimmer, discipline, time, date);

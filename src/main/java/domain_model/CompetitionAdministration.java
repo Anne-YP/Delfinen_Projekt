@@ -20,10 +20,6 @@ public class CompetitionAdministration {
         this.competitions = new ArrayList<>();
     }
 
-    // Finder stævnet, hvis det allerede findes
-    // Opretter stævnet, hvis det ikke findes
-    // Returnerer stævneobjektet
-
     public Competition getOrCreateCompetition(String name, LocalDate date) {
         for (Competition competition : competitions) {
             if (competition.getCompetitionName().equalsIgnoreCase(name.trim()) && competition.getCompetitionDate().equals(date)) {

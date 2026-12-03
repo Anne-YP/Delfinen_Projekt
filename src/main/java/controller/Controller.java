@@ -101,4 +101,12 @@ public class Controller {
     public Competition getOrCreateCompetition(String name, LocalDate date) {
         return competitionAdministration.getOrCreateCompetition(name, date);
     }
+
+    public TrainingResult findBestTrainingResult(CompetitiveSwimmer swimmer, Discipline discipline) {
+        return trainingAdministration.findBestTrainingResult(swimmer, discipline);
+    }
+
+    public ArrayList<TrainingResult> findBestResultsForDiscipline(CompetitiveSwimmer swimmer) {
+        return trainingAdministration.findBestResultsForDiscipline(swimmer);
+    }
 }
