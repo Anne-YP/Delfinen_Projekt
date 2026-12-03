@@ -227,3 +227,4 @@ class MemberAdministrationTest {
         assertNull(result);
     }
 }
+
