@@ -1,8 +1,6 @@
 package datasource;
 
-import domain_model.CompetitiveSwimmer;
-import domain_model.Discipline;
-import domain_model.Member;
+import domain_model.*;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -12,8 +10,6 @@ import java.time.Duration;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Scanner;
-
-import domain_model.TrainingResult;
 
 
 public class FileHandler {
@@ -27,7 +23,7 @@ public class FileHandler {
     private int skippedLineCount;
     private static final String MEMBER_HEADER = "name;dateOfBirth;memberId;isActive;isCompetitive;quotaPaid;disciplines";
     private static final String TRAINING_HEADER = "memberID;discipline;time;date";
-
+    private static final String COMPETITION_HEADER = "competitionName;competitionDate;memberID;discipline;placement;time";
 
     // === Constructor (String fileName) ===
     // skippedLineCount = 0;
@@ -46,7 +42,7 @@ public class FileHandler {
     // Husk at lukke PrintStream
 
     public void saveMembers(ArrayList<Member> members) throws FileNotFoundException {
-        try(PrintStream output = new PrintStream(fileName)) {
+        try (PrintStream output = new PrintStream(fileName)) {
             output.println(MEMBER_HEADER);
 
             for (Member member : members) {
@@ -278,4 +274,36 @@ public class FileHandler {
         }
     }
 
+    public ArrayList<CompetitionResult> loadCompetitionResults(ArrayList<Member> members, ArrayList<Competition> competitions) {
+        // opret en tom ArrayList<CompetitionResult>
+        // åbne competitions.csv
+        // springe HEADER over
+        // gennemløbe filens rækker
+        // oprette CompetitionResult for hver gyldig række
+        // returnér listen
+        ArrayList<CompetitionResult> competitionResults = new ArrayList<>();
+
+        skippedLineCount = 0;
+
+        try (Scanner scanner = new Scanner(new File(fileName))) {
+            if (scanner.hasNextLine()) {
+                scanner.nextLine();
+            } else {
+                return competitionResults;
+            }
+
+            while (scanner.hasNextLine()) {
+                String line = scanner.nextLine();
+
+                CompetitionResult result = parseCompetitionResult(line, members);
+
+                if (result != null) {
+                    competitionResults.add(result);
+                } else {
+                    skippedLineCount++;
+                }
+            }
+        }
+        return competitionResults;
+    }
 }

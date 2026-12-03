@@ -149,7 +149,7 @@ public class UserInterface {
             switch (coachChoice) {
                 case 1 -> selectTrainingTeam();
                 case 2 -> registerTrainingTime();
-                // case 3 -> registerCompetitionTime()
+                // case 3 -> registerCompetitionResult()
                 // case 4 -> findCompetitiveSwimmerResults()
                 // case 5 -> printTopFiveDisciplineAndTeam()
                 case 0 -> running = false;
@@ -725,7 +725,7 @@ public class UserInterface {
         return disciplines.get(choice - 1);
     }
 
-    public void registerCompetitionTime() {
+    public void registerCompetitionResult() {
         CompetitiveSwimmer swimmer = selectCompetitiveSwimmer();
         if (swimmer == null) {
             return;
@@ -742,7 +742,7 @@ public class UserInterface {
     }
 
     public Competition createCompetition(String name, LocalDate date) {
-
+       // controller.registerCompetitionResult();
     }
 }
 

@@ -14,13 +14,15 @@ public class Controller {
     private MemberAdministration memberAdministration;
     private QuotaAdministration quotaAdministration;
     private TrainingAdministration trainingAdministration;
+    private CompetitionAdministration competitionAdministration;
 
     boolean changed;
 
-    public Controller(MemberAdministration memberAdministration, QuotaAdministration quotaAdministration, TrainingAdministration trainingAdministration) {
+    public Controller(MemberAdministration memberAdministration, QuotaAdministration quotaAdministration, TrainingAdministration trainingAdministration, CompetitionAdministration competitionAdministration) {
         this.memberAdministration = memberAdministration;
         this.quotaAdministration = quotaAdministration;
         this.trainingAdministration = trainingAdministration;
+        this.competitionAdministration = competitionAdministration;
     }
 
     public void startMenu() {
@@ -85,5 +87,9 @@ public class Controller {
 
     public void loadTrainingResult() throws FileNotFoundException {
         trainingAdministration.loadTrainingResults();
+    }
+
+    public boolean registerCompetitionResult() {
+        // return trainingAdministration.registerCompetitionResult();
     }
 }
