@@ -607,7 +607,7 @@ public class UserInterface {
             if (isNewBestTime) {
                 System.out.println("\nDen nye træningstid er ny personlig rekord inden for disciplinen!");
             } else {
-                System.out.println("\nTræningstiden er registreret, men ikke ny rekord");
+                System.out.println("\nTræningstiden er registreret, men ikke ny rekord.");
             }
         } catch (FileNotFoundException e) {
             System.out.println("Fejl: Træningstiden kunne ikke gemmes");
@@ -632,7 +632,7 @@ public class UserInterface {
 
                     // Vi tjekker om listen er tom
                     if (matches.isEmpty()) {
-                        System.out.println("Der findes ingen medlemmer med det navn");
+                        System.out.println("Der findes ingen medlemmer med det navn!");
 
                         // Vi tjekker, om listen indeholder mere end ét match
                     } else if (matches.size() > 1) {
@@ -682,7 +682,7 @@ public class UserInterface {
                     Member selectedMember = controller.findMemberById(memberID);
 
                     if (selectedMember == null) {
-                        System.out.println("Der findes ingen medlemmer med det medlemsnummer");
+                        System.out.println("Der findes ingen medlemmer med det medlemsnummer!");
                     } else {
                         CompetitiveSwimmer swimmer = checkCompetitiveSwimmer(selectedMember);
                         if (swimmer != null) {
@@ -705,7 +705,7 @@ public class UserInterface {
         if (member instanceof CompetitiveSwimmer swimmer) {
             return swimmer;
         } else {
-            System.out.println("Medlemmet er ikke konkurrencesvømmer");
+            System.out.println("Medlemmet er ikke konkurrencesvømmer!");
             return null;
         }
     }
