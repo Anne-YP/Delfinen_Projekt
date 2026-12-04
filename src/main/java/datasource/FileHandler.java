@@ -5,7 +5,6 @@ import domain_model.*;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.PrintStream;
-import java.lang.reflect.Array;
 import java.time.DateTimeException;
 import java.time.Duration;
 import java.time.LocalDate;
@@ -26,13 +25,7 @@ public class FileHandler {
     }
 
 
-    // 1) === Metode til at skrive TIL CSV filen ===
-    // public void saveMembers(Arraylist<Member> members) + exception
-    // PrintStream
-    // Husk at skrive HEADER til fil
-    // enhanced for-loop, hvor objekterne skrives til CSV-linje
-    // Husk at lukke PrintStream
-
+    // === Metode til at skrive TIL CSV filen ===
     public void saveMembers(ArrayList<Member> members) throws FileNotFoundException {
         try (PrintStream output = new PrintStream(fileName)) {
             output.println(MEMBER_HEADER);
@@ -40,16 +33,11 @@ public class FileHandler {
             for (Member member : members) {
                 output.println(memberToCsvLine(member));
             }
-
         }
     }
 
 
-    // 2) === Metode til at omskrive objekt til CSV linje ===
-    // private String toCSVLine(Member member)
-    // String name = member.getName(); ... getters ...
-    // return String.join(";", name....)
-
+    // === Metode til at omskrive objekt til CSV linje ===
     private String memberToCsvLine(Member member) {
         String name = member.getName();
         String dateOfBirth = String.valueOf(member.getDateOfBirth());
@@ -76,24 +64,7 @@ public class FileHandler {
     }
 
 
-    // 3) === Metode til at læse FRA CSV filen ===
-    // public ArrayList<Member> loadMembers() + exception
-    // ArrayList<Member> members = new ArrayList<>();
-    // Scanner(new File(fileName));
-    // skippedLineCount = 0;
-    /* Hvis filen ikke er tom, skip første linje som er header
-
-    if (scanner.hasNextLine()) {
-            scanner.nextLine();
-        } else {
-            return movies;
-        }
-
-     */
-
-    // while-loop som kører CSV-linjerne igennem og gemmer dem i String line (som bruges i parseMember)
-    // Derefter omdannes string til Member-objekt gennem parseMember()
-
+    // === Metode til at læse FRA CSV filen ===
     public ArrayList<Member> loadMembers() throws FileNotFoundException {
         ArrayList<Member> members = new ArrayList<>();
 
@@ -121,20 +92,7 @@ public class FileHandler {
     }
 
 
-    // 4) === Metode til at konvertere en CSV-linje til et Member-objekt ===
-    // static Member parseMember(String line)
-    // Opret et String-array (fx String[] fields = ...) som splitter CSV-filen i fx alder, fødselsdato osv. (line.split(";", -1));
-    /*
-
-    if (fields.length != [antal af attributter]) {
-            return null;
-        }
-
-     */
-
-    // try/catch: String name = fields[0]; osv.) + DateTimeParseException || IllegalArgumentException (return null)
-    // return new Member(name, osv...)
-
+    // === Metode til at konvertere en CSV-linje til et Member-objekt ===
     static Member parseMember(String line) {
         String[] fields = line.split(";", -1);
 
@@ -170,9 +128,7 @@ public class FileHandler {
     }
 
 
-    // 5) === Metode til at udskrive skippedLineCount (getter) ===
-    // public int getSkippedLineCount() { return skippedLineCount }
-
+    // === Metode til at udskrive skippedLineCount (getter) ===
     public int getSkippedLineCount() {
         return skippedLineCount;
     }
