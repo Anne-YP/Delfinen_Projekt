@@ -147,7 +147,7 @@ public class UserInterface {
                 case 2 -> registerTrainingTime();
                 case 3 -> registerCompetitionResult();
                 case 4 -> showCompetitiveSwimmerResults();
-                // case 5 -> printTopFiveDisciplineAndTeam()
+                case 5 -> showTopFiveInDisciplineForTeam();
                 case 0 -> running = false;
                 default -> System.out.println("Ugyldigt valg.");
             }
@@ -458,7 +458,7 @@ public class UserInterface {
 
         Member member = controller.findMemberById(memberId);
 
-        if(member == null) {
+        if (member == null) {
             System.out.println("Medlem ikke fundet.");
             return;
         }
@@ -472,12 +472,12 @@ public class UserInterface {
 
         ArrayList<Member> membersInArrears = controller.getMembersInArrears();
 
-        if(membersInArrears.isEmpty()) {
+        if (membersInArrears.isEmpty()) {
             System.out.println("Ingen medlemmer er i restance.");
             return;
         }
 
-        for(Member member : membersInArrears) {
+        for (Member member : membersInArrears) {
             int quota = controller.calculateQuota(member.getMemberId());
 
             System.out.println("Medlemsnummer: " + member.getMemberId() + "\nNavn: " + member.getName() +
@@ -677,6 +677,11 @@ public class UserInterface {
         }
     }
 
+    public void showTopFiveInDisciplineForTeam() {
+        Discipline discipline = selectDiscipline();
+
+    }
+
 // ===== COACH-MENU HJÆLPEMETODER ====
 
     private CompetitiveSwimmer selectCompetitiveSwimmer() {
@@ -775,6 +780,7 @@ public class UserInterface {
         }
     }
 
+    // Vælger disciplin for bestemt svømmer
     private Discipline selectDiscipline(CompetitiveSwimmer swimmer) {
         ArrayList<Discipline> disciplines = swimmer.getDisciplines();
 
@@ -800,6 +806,32 @@ public class UserInterface {
             if (choice >= 1 && choice <= disciplines.size()) {
                 return disciplines.get(choice - 1);
             }
+            System.out.println("Ugyldigt valg, prøv igen");
+        }
+    }
+
+    // Vælger disciplin uafhængigt af svømmer
+    public Discipline selectDiscipline() {
+        Discipline[] disciplines = Discipline.values();
+
+        while (true) {
+            System.out.println("Vælg disciplin:");
+
+            for (int i = 1; i < disciplines.length; i++) {
+                System.out.println(i + ". " + disciplines[i]);
+            }
+
+            System.out.println("0. Tilbage");
+            int choice = readInt("Valg: ");
+
+            if (choice == 0) {
+                return null;
+            }
+
+            else if (choice >= 0 && choice <= disciplines.length) {
+                return disciplines[choice - 1];
+            }
+
             System.out.println("Ugyldigt valg, prøv igen");
         }
     }
