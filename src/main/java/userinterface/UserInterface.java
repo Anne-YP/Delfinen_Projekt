@@ -108,7 +108,6 @@ public class UserInterface {
     public void treasurerMenu() {
         boolean running = true;
         while (running) {
-            System.out.println();
             System.out.println("\n=== KASSERER ADMINISTRATION ===");
             System.out.println("1. Se et medlems årlige kontingent");
             System.out.println("2. Registrér betaling");
