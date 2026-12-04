@@ -635,6 +635,7 @@ public class UserInterface {
 
         if (bestResultsDisciplines.isEmpty()) {
             System.out.println("Der er ingen registrerede træningstider.");
+            System.out.println();
         } else {
             for (TrainingResult trainingResult : bestResultsDisciplines) {
                 System.out.println("Disciplin: " + trainingResult.getDiscipline());
@@ -647,11 +648,12 @@ public class UserInterface {
 
         if (competitionResults.isEmpty()) {
             System.out.println("Der er ingen registrerede stævneresultater");
+            System.out.println();
         } else {
             for (CompetitionResult competitionResult : competitionResults) {
                 System.out.println("Stævne: " + competitionResult.getCompetitionName());
                 System.out.println("Dato: " + competitionResult.getDate());
-                System.out.println("Disciplin: " + competitionResult.getDiscipline().name());
+                System.out.println("Disciplin: " + competitionResult.getDiscipline());
                 System.out.println("Placering: " + competitionResult.getRanking());
                 System.out.println("Tid: " + formatDuration(competitionResult.getTime()));
                 System.out.println();
