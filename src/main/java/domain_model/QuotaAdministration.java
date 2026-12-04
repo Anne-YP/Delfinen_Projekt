@@ -21,7 +21,7 @@ public class QuotaAdministration {
             return Quota.JUNIOR_MEMBER;
         }
 
-        if (member.getAge() > 60) {
+        if (member.getAge() >= 60) {
             return Quota.SENIOR_MEMBER * Quota.SENIOR_DISCOUNT_PERCENT / 100;
         }
 
