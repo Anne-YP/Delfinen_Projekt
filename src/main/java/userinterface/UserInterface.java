@@ -483,6 +483,11 @@ public class UserInterface {
             System.out.println("Medlemsnummer: " + member.getMemberId() + "\nNavn: " + member.getName() +
                     "\nSkyldig saldo: " + quota + " kr.\n");
         }
+
+        int totalArrears = controller.calculateTotalArrears();
+
+        System.out.println("--------------------------------");
+        System.out.println("Samlet skyldig saldo: " + totalArrears + " kr.");
     }
 
     private void registerPayment() {

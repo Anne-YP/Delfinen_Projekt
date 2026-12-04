@@ -66,6 +66,10 @@ public class Controller {
         return quotaAdministration.getMembersInArrears(memberAdministration.getMembers());
     }
 
+    public int calculateTotalArrears() {
+        return quotaAdministration.calculationTotalArrears(memberAdministration.getMembers());
+    }
+
     public int calculateQuota(int memberId) {
         Member member = memberAdministration.findMemberById(memberId);
         return quotaAdministration.calculateQuota(member);
