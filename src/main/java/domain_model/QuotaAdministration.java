@@ -38,4 +38,17 @@ public class QuotaAdministration {
 
         return totalIncome;
     }
+
+    public ArrayList<Member> getMembersInArrears(ArrayList<Member> members) {
+
+        ArrayList<Member> membersInArrears = new ArrayList<>();
+
+        for(Member member : members) {
+            if(!member.isQuotaPaid()) {
+                membersInArrears.add(member);
+            }
+        }
+
+        return membersInArrears;
+    }
 }

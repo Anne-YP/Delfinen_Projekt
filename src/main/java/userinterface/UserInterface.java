@@ -123,7 +123,7 @@ public class UserInterface {
             switch (treasurerChoice) {
                 case 1 -> showMemberQuota();
                 case 2 -> registerPayment();
-                // case 3 ->
+                case 3 -> showMembersInArrears();
                 case 4 -> showTotalExpectedIncome();
                 case 0 -> running = false;
                 default -> System.out.println("Ugyldigt valg.");
@@ -471,6 +471,23 @@ public class UserInterface {
         int quota = controller.calculateQuota(memberId);
 
         System.out.println("Årligt kontingent: " + quota + " kr.");
+    }
+
+    private void showMembersInArrears() {
+
+        ArrayList<Member> membersInArrears = controller.getMembersInArrears();
+
+        if(membersInArrears.isEmpty()) {
+            System.out.println("Ingen medlemmer er i restance.");
+            return;
+        }
+
+        for(Member member : membersInArrears) {
+            int quota = controller.calculateQuota(member.getMemberId());
+
+            System.out.println("Medlemsnummer: " + member.getMemberId() + "\nNavn: " + member.getName() +
+                    "\nSkyldig saldo: " + quota + " kr.\n");
+        }
     }
 
     private void registerPayment() {
