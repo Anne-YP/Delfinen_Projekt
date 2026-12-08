@@ -448,9 +448,15 @@ public class UserInterface {
 
     private void showTotalExpectedIncome() {
         int totalIncome = controller.calculateTotalExpectedIncome();
+        int totalPaid = controller.calculateTotalPaidQuota();
+        int remainingAmount = totalIncome - totalPaid;
 
         System.out.println("\n=== Forventet samlet kontingentindtægt ===");
         System.out.println("Samlet årlig kontingentindtægt: " + totalIncome + " kr.");
+
+        System.out.println("Allerede betalt: " + totalPaid + " kr.");
+
+        System.out.println("Mangler at blive betalt: " + remainingAmount + " kr.");
     }
 
     private void showMemberQuota() {

@@ -62,6 +62,10 @@ public class Controller {
         return quotaAdministration.calculateTotalExpectedIncome(memberAdministration.getMembers());
     }
 
+    public int calculateTotalPaidQuota() {
+        return quotaAdministration.calculateTotalPaidQuota(memberAdministration.getMembers());
+    }
+
     public ArrayList<Member> getMembersInArrears() {
         return quotaAdministration.getMembersInArrears(memberAdministration.getMembers());
     }
