@@ -22,16 +22,11 @@ public class UserInterface {
 
     public void showStartMenu() {
         boolean isRunning = true;
-
-        // loadMembers(); --> Vi skal bruge den her til fileHandler
-
         while (isRunning) {
             System.out.println("==================================================");
             System.out.println("= Velkommen til Delfinens administrative system! =");
             System.out.println("==================================================");
 
-
-            // readInt er en metode længere nede, som håndterer brugerinput
             int choice = readInt("\nVælg brugerrolle:\n" +
                     "1. Formand\n" +
                     "2. Kasserer\n" +
@@ -43,23 +38,12 @@ public class UserInterface {
                 isRunning = false;
             } else {
                 try {
-                    // Opretter en UserRole gennem metoden selectUserRole fra Controller
                     UserRole role = controller.selectUserRole(choice);
-
-                /*
-                Switch'en som har ansvar for at sende brugeren til den rigtige menu,
-                placerer jeg her i UI i stedet for i Controller, da det er UI's ansvar
-                at "styre præsentationen" og vælge, hvilken menu brugeren skal se.
-                Controlleren skal derimod håndtere brugerens valg og videresende funktionelle opgaver,
-                så vi undgår unødig kobling mellem Controller og UI.
-                 */
-
                     switch (role) {
                         case CHAIRMAN -> chairmanMenu();
                         case TREASURER -> treasurerMenu();
                         case COACH -> coachMenu();
                     }
-
                 } catch (IllegalArgumentException e) {
                     System.out.println("Ugyldigt valg. Prøv igen.");
                 }
@@ -83,17 +67,15 @@ public class UserInterface {
 
     private void chairmanMenu() {
         boolean running = true;
-
         while (running) {
             System.out.println("\n=== FORMAND ADMINISTRATION ===");
-            System.out.println("1. Opret et medlem"); // med navn, fødselsdato og aktivitetsform, samt svømmehold + herunder konkurrencesvømmer og tilhørende disciplin(er)
+            System.out.println("1. Opret et medlem");
             System.out.println("2. Rediger medlem");
             System.out.println("3. Slet medlem");
-            System.out.println("4. Se medlemsoversigt"); // med navn, alder, junior/senior, aktivitetsform (passiv, motionist eller konkurrence)
+            System.out.println("4. Se medlemsoversigt");
             System.out.println("0. Afslut");
 
             int chairmanChoice = readInt("\nValg: ");
-
             switch (chairmanChoice) {
                 case 1 -> createMember();
                 case 2 -> editMember();
@@ -111,12 +93,11 @@ public class UserInterface {
             System.out.println("\n=== KASSERER ADMINISTRATION ===");
             System.out.println("1. Se et medlems årlige kontingent");
             System.out.println("2. Registrér betaling");
-            System.out.println("3. Se liste over medlemmer i restance"); // med medlemsnummer, navn og det beløb de skylder
+            System.out.println("3. Se liste over medlemmer i restance");
             System.out.println("4. Se forventet samlet kontingentindtægt");
             System.out.println("0. Afslut");
 
             int treasurerChoice = readInt("\nValg: ");
-
             switch (treasurerChoice) {
                 case 1 -> showMemberQuota();
                 case 2 -> registerPayment();
@@ -133,15 +114,14 @@ public class UserInterface {
         while (running) {
             System.out.println();
             System.out.println("=== TRÆNER ADMINISTRATION ===");
-            System.out.println("1. Se holdoversigt"); // herunder junior eller senior, vis konkurrencesvømmere samt hvilke discipliner de er aktive i
-            System.out.println("2. Registrér træningstid"); // for disciplin med dato
-            System.out.println("3. Registrér stævneresultat"); // med stævnets navn, dato, disciplin, placering og tid
-            System.out.println("4. Se resultater for en bestemt konkurrencesvømmer"); // bedste træningstid i hver disciplin og alle stævneresultater
-            System.out.println("5. Se top 5 for disciplin og hold"); // herunder discipliner og junior samt senior
+            System.out.println("1. Se holdoversigt");
+            System.out.println("2. Registrér træningstid");
+            System.out.println("3. Registrér stævneresultat");
+            System.out.println("4. Se resultater for en bestemt konkurrencesvømmer");
+            System.out.println("5. Se top 5 for disciplin og hold");
             System.out.println("0. Afslut");
 
             int coachChoice = readInt("\nValg: ");
-
             switch (coachChoice) {
                 case 1 -> selectTrainingTeam();
                 case 2 -> registerTrainingTime();
@@ -154,13 +134,11 @@ public class UserInterface {
         }
     }
 
-    // TODO US1: createmember()
     private void createMember() {
         String name = "";
         while (name.isEmpty()) {
             System.out.println("Indtast navn: ");
             name = scanner.nextLine();
-
             if (name.isEmpty()) {
                 System.out.println("Navn må ikke stå tomt. Indtast navn: ");
             } else if (name.matches("\\d+")) {
@@ -173,12 +151,11 @@ public class UserInterface {
             System.out.println("Indtast fødselsdato. (dd-mm-yyyy): ");
             String input = scanner.nextLine();
             try {
-                // TJEK OM DATOBEREGNING SKAL REFAKTORERES EFTER OPDATEREDE METODER I MEMBER --> PÅ GRUND AF TESTS
                 dateOfBirth = LocalDate.parse(input, formatter);
                 if (dateOfBirth.isAfter(LocalDate.now())) {
                     System.out.println("Fødselsdatoen kan ikke ligge i fremtiden.");
                     dateOfBirth = null;
-                } else if (dateOfBirth.isBefore(LocalDate.now().minusYears(120))) {
+                } else if (dateOfBirth.isBefore(LocalDate.now().minusYears(100))) {
                     System.out.println("Ugyldig datoformat. For høj alder.");
                     dateOfBirth = null;
                 }
@@ -234,7 +211,6 @@ public class UserInterface {
 
                     int choice = scanner.nextInt();
                     scanner.nextLine();
-
                     switch (choice) {
                         case 1 -> {
                             if (!disciplines.contains(Discipline.BUTTERFLY)) {
@@ -285,8 +261,6 @@ public class UserInterface {
         try {
             controller.addMember(name, dateOfBirth, isActive, isCompetitive, disciplines);
             System.out.println("Medlemmet er blevet oprettet.");
-            // TODO tilføj visning af medlemsID
-            // System.out.println("Medlemsnummer: ");
         } catch (IllegalArgumentException e) {
             System.out.println("Fejl: " + e.getMessage());
         } catch (FileNotFoundException e) {
@@ -294,7 +268,6 @@ public class UserInterface {
         }
     }
 
-    //US4 Se medlemsoversigt
     private void showAllMembers() {
         System.out.println("\n=== Medlemsoversigt ===");
 
@@ -454,9 +427,7 @@ public class UserInterface {
 
         System.out.println("\n=== Forventet samlet kontingentindtægt ===");
         System.out.println("Samlet årlig kontingentindtægt: " + totalIncome + " kr.");
-
         System.out.println("Allerede betalt: " + totalPaid + " kr.");
-
         System.out.println("Mangler at blive betalt: " + remainingAmount + " kr.");
     }
 
@@ -464,52 +435,40 @@ public class UserInterface {
         int memberId = readInt("Indtast medlemsnummer: ");
 
         Member member = controller.findMemberById(memberId);
-
         if (member == null) {
             System.out.println("Medlem ikke fundet.");
             return;
         }
-
         int quota = controller.calculateQuota(memberId);
-
         System.out.println("Årligt kontingent: " + quota + " kr.");
     }
 
     private void showMembersInArrears() {
-
         ArrayList<Member> membersInArrears = controller.getMembersInArrears();
-
         if (membersInArrears.isEmpty()) {
             System.out.println("Ingen medlemmer er i restance.");
             return;
         }
-
         for (Member member : membersInArrears) {
             int quota = controller.calculateQuota(member.getMemberId());
-
             System.out.println("Medlemsnummer: " + member.getMemberId() + "\nNavn: " + member.getName() +
                     "\nSkyldig saldo: " + quota + " kr.\n");
         }
 
         int totalArrears = controller.calculateTotalArrears();
-
         System.out.println("--------------------------------");
         System.out.println("Samlet skyldig saldo: " + totalArrears + " kr.");
     }
 
     private void registerPayment() {
         int memberId = readInt("Indtast medlemsnummer: ");
-
         Member member = controller.findMemberById(memberId);
-
         if (member == null) {
             System.out.println("Medlem ikke fundet.");
             return;
         }
-
         try {
             boolean paymentRegistered = controller.registerPayment(member);
-
             if (paymentRegistered) {
                 System.out.println("\n=== BETALING REGISTRERET ===");
                 System.out.println("Medlemsnummer: " + member.getMemberId());
@@ -522,20 +481,16 @@ public class UserInterface {
         }
     }
 
-    // ==== COACH-MENU METODER ====
-
     private void showTrainingTeams(AgeGroup ageGroup) {
         System.out.println("=================");
         System.out.println("= " + ageGroup + " holdet =");
         System.out.println("=================");
 
         ArrayList<Member> teamMembers = controller.getTrainingTeams(ageGroup);
-
         if (teamMembers.isEmpty()) {
             System.out.println("Der er ingen medlemmer på dette hold");
             return;
         }
-
         for (Member member : teamMembers) {
             if (member instanceof CompetitiveSwimmer swimmer) {
                 System.out.println("Medlem " + swimmer.getMemberId() + ": " + swimmer.getName());
@@ -551,7 +506,6 @@ public class UserInterface {
 
     private void selectTrainingTeam() {
         AgeGroup ageGroup = selectAgeGroup();
-
         if (ageGroup != null) {
             showTrainingTeams(ageGroup);
         } else {
@@ -570,12 +524,9 @@ public class UserInterface {
         }
 
         LocalDate date = readDate();
-
         Duration time = readSwimmingTime();
-
         try {
             boolean isNewBestTime = controller.registerTrainingTime(swimmer, discipline, time, date);
-
             if (isNewBestTime) {
                 System.out.println("\nDen nye træningstid er ny personlig rekord inden for disciplinen!");
             } else {
@@ -597,11 +548,9 @@ public class UserInterface {
         }
 
         String name = "";
-
         while (name.isBlank()) {
             System.out.print("Indtast navnet på stævnet: ");
             name = scanner.nextLine().trim();
-
             if (name.isBlank()) {
                 System.out.println("Stævnets navn må ikke være tomt");
             }
@@ -626,7 +575,6 @@ public class UserInterface {
         LocalDate date = readDate();
 
         Competition competition = controller.getOrCreateCompetition(name, date);
-
         try {
             controller.registerCompetitionResult(swimmer, discipline, time, competition, ranking);
             System.out.println("\nResultatet er registreret!");
@@ -637,7 +585,6 @@ public class UserInterface {
 
     private void showCompetitiveSwimmerResults() {
         CompetitiveSwimmer swimmer = selectCompetitiveSwimmer();
-
         if (swimmer == null) {
             return;
         }
@@ -686,29 +633,26 @@ public class UserInterface {
         }
 
         AgeGroup ageGroup = selectAgeGroup();
-
         if (ageGroup == null) {
             return;
         }
 
         ArrayList<TrainingResult> topFive = controller.getTopFiveResults(discipline, ageGroup);
-
         if (!topFive.isEmpty()) {
             int counter = 1;
-
-            System.out.println("==== TOP 5 RESULTATER I " + discipline.name() + " FOR ALDERSGRUPPEN " + ageGroup.name() + " ====");
+            System.out.println("==== TOP 5 RESULTATER I " + discipline.name() + " FOR ALDERSGRUPPEN "
+                    + ageGroup.name() + " ====");
             for (TrainingResult result : topFive) {
-                String marker = controller.isResultOlderThanThreeMonths(result) ? " (!) " : " "; // Hvis ældre end tre måneder, skriver (!), hvis ikke, skriver " ".
+                String marker = controller.isResultOlderThanThreeMonths(result) ? " (!) " : " ";
 
-                System.out.println(counter + ". " + result.getSwimmer().getName() + ": " + formatDuration(result.getTime()) + marker + "(opnået den: " + result.getDate() + ")");
+                System.out.println(counter + ". " + result.getSwimmer().getName() + ": "
+                        + formatDuration(result.getTime()) + marker + "(opnået den: " + result.getDate() + ")");
                 counter++;
             }
         } else {
             System.out.println("Der er ingen resultater for den angivne tid og aldersgruppe!");
         }
     }
-
-// ===== COACH-MENU HJÆLPEMETODER ====
 
     private CompetitiveSwimmer selectCompetitiveSwimmer() {
         while (true) {
@@ -726,15 +670,12 @@ public class UserInterface {
 
                     ArrayList<Member> matches = controller.searchMembers(name);
 
-                    // Vi tjekker om listen er tom
                     if (matches.isEmpty()) {
                         System.out.println("Der findes ingen medlemmer med det navn!");
 
-                        // Vi tjekker, om listen indeholder mere end ét match
                     } else if (matches.size() > 1) {
                         System.out.println("Der findes flere medlemmer med det navn:");
 
-                        // Vi udskriver navnene, så brugeren kan vælge
                         int counter = 1;
                         for (Member match : matches) {
                             System.out.println(counter + ". " + match.getName() + " (" + match.getMemberId() + ")");
@@ -742,26 +683,19 @@ public class UserInterface {
                         }
 
                         int nameChoice;
-
                         while (true) {
                             nameChoice = readInt("\nVælg det korrekte navn: ");
-
                             if (nameChoice >= 1 && nameChoice <= matches.size()) {
                                 break;
                             }
-
                             System.out.println("Ugyldigt valg");
                         }
 
-                        // Vi henter det valgte medlem, og tjekker om de er konkurrencesvømmer
                         Member selectedMember = matches.get(nameChoice - 1);
-
                         CompetitiveSwimmer swimmer = checkCompetitiveSwimmer(selectedMember);
                         if (swimmer != null) {
                             return swimmer;
                         }
-
-                        // Findes der kun ét medlem med det navn, går vi direkte til konkurrencesvømmer-validering
                     } else {
                         Member selectedMember = matches.getFirst();
 
@@ -771,7 +705,6 @@ public class UserInterface {
                         }
                     }
                 }
-
                 case 2 -> {
                     int memberID = readInt("\nIndtast medlemsnummer: ");
 
@@ -786,17 +719,14 @@ public class UserInterface {
                         }
                     }
                 }
-
                 case 0 -> {
                     return null;
                 }
-
                 default -> System.out.println("Ugyldigt input");
             }
         }
     }
 
-    // Hjælpemetode til at tjekke, om Member er en CompetitiveSwimmer
     private CompetitiveSwimmer checkCompetitiveSwimmer(Member member) {
         if (member instanceof CompetitiveSwimmer swimmer) {
             return swimmer;
@@ -806,26 +736,21 @@ public class UserInterface {
         }
     }
 
-    // Vælger disciplin for bestemt svømmer
     private Discipline selectDiscipline(CompetitiveSwimmer swimmer) {
         ArrayList<Discipline> disciplines = swimmer.getDisciplines();
 
         System.out.println();
-
         while (true) {
             int counter = 1;
 
             System.out.println("Vælg disciplin:");
-
             for (Discipline discipline : disciplines) {
                 System.out.println(counter + ". " + discipline);
                 counter++;
             }
-
             System.out.println("0. Tilbage");
 
             int choice = readInt("Valg: ");
-
             if (choice == 0) {
                 return null;
             }
@@ -836,10 +761,8 @@ public class UserInterface {
         }
     }
 
-    // Vælger disciplin uafhængigt af svømmer
     private Discipline selectDiscipline() {
         Discipline[] disciplines = Discipline.values();
-
         while (true) {
             System.out.println("Vælg disciplin:");
 
@@ -849,13 +772,11 @@ public class UserInterface {
 
             System.out.println("0. Tilbage");
             int choice = readInt("Valg: ");
-
             if (choice == 0) {
                 return null;
             } else if (choice >= 0 && choice <= disciplines.length) {
                 return disciplines[choice - 1];
             }
-
             System.out.println("Ugyldigt valg, prøv igen");
         }
     }
@@ -865,11 +786,9 @@ public class UserInterface {
         int seconds;
         int hundredths;
         Duration time = null;
-
         while (time == null) {
             System.out.print("Indtast den nye svømmetid (mm:ss.hh): ");
             String timeInput = scanner.nextLine().trim();
-
             if (!timeInput.matches("\\d+:\\d{2}\\.\\d{2}")) {
                 System.out.println("\nUgyldigt tidsformat. Benyt mm:ss.hh.");
                 continue;
@@ -877,22 +796,18 @@ public class UserInterface {
 
             String[] parts = timeInput.split(":");
             String[] timeParts = parts[1].split("\\.");
-
             try {
                 minutes = Integer.parseInt(parts[0]);
                 seconds = Integer.parseInt(timeParts[0]);
                 hundredths = Integer.parseInt(timeParts[1]);
-
             } catch (NumberFormatException e) {
                 System.out.println("\nDen indtastede tid er ikke gyldig");
                 continue;
             }
-
             if (seconds > 59) {
                 System.out.println("\nSekunder skal være mellem 00 og 59");
                 continue;
             }
-
             time = Duration.ofMinutes(minutes).plusSeconds(seconds).plusMillis(hundredths * 10L);
         }
         return time;
@@ -900,11 +815,9 @@ public class UserInterface {
 
     private LocalDate readDate() {
         LocalDate date = null;
-
         while (date == null) {
             System.out.print("Indtast dato (dd-MM-yyyy): ");
             String dateInput = scanner.nextLine().trim();
-
             try {
                 date = LocalDate.parse(dateInput, formatter);
 
@@ -912,7 +825,6 @@ public class UserInterface {
                     System.out.println("\nDatoen må ikke være i fremtiden");
                     date = null;
                 }
-
             } catch (DateTimeParseException e) {
                 System.out.println("\nUgyldig dato, prøv igen. ");
             }
@@ -920,11 +832,10 @@ public class UserInterface {
         return date;
     }
 
-    // Formålet med denne metode er, at omdanne Duration til en tekststreng, så svømmetider kan vises i formatet mm:ss.hh fremfor Java's standardformat.
     private String formatDuration(Duration duration) {
         long minutes = duration.toMinutes();
-        long seconds = duration.toSecondsPart(); // returnerer den del der er sekunder
-        long hundredths = duration.toMillisPart() / 10; // returnerer den del der er millisekunder
+        long seconds = duration.toSecondsPart();
+        long hundredths = duration.toMillisPart() / 10;
 
         return String.format("%02d:%02d.%02d", minutes, seconds, hundredths);
     }
@@ -938,7 +849,6 @@ public class UserInterface {
                     0. Tilbage""");
 
             int choice = readInt("Valg: ");
-
             switch (choice) {
                 case 1 -> {
                     return AgeGroup.JUNIOR;
