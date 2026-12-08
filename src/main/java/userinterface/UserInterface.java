@@ -538,27 +538,12 @@ public class UserInterface {
     }
 
     public void selectTrainingTeam() {
-        boolean running = true;
+        AgeGroup ageGroup = selectAgeGroup();
 
-        while (running) {
-            System.out.println("""
-                    \n=== Vælg hold ===
-                    1. Junior
-                    2. Senior
-                    0. Tilbage""");
-            int choice = readInt("Valg: ");
-            switch (choice) {
-                case 1 -> {
-                    showTrainingTeams(AgeGroup.JUNIOR);
-                    running = false;
-                }
-                case 2 -> {
-                    showTrainingTeams(AgeGroup.SENIOR);
-                    running = false;
-                }
-                case 0 -> running = false;
-                default -> System.out.println("Ugyldigt valg");
-            }
+        if (ageGroup != null) {
+            showTrainingTeams(ageGroup);
+        } else {
+            System.out.println("Der er ingen medlemmer på det valgte hold.");
         }
     }
 
@@ -684,7 +669,31 @@ public class UserInterface {
 
     public void showTopFiveInDisciplineForTeam() {
         Discipline discipline = selectDiscipline();
+        if (discipline == null) {
+            return;
+        }
 
+        AgeGroup ageGroup = selectAgeGroup();
+
+        if (ageGroup == null) {
+            return;
+        }
+
+        ArrayList<TrainingResult> topFive = controller.getTopFiveResults(discipline, ageGroup);
+
+        if (!topFive.isEmpty()) {
+            int counter = 1;
+
+            System.out.println("==== TOP 5 RESULTATER I " + discipline.name() + " FOR ALDERSGRUPPEN " + ageGroup.name() + " ====");
+            for (TrainingResult result : topFive) {
+                String marker = controller.isResultOlderThanThreeMonths(result) ? " (!) " : " "; // Hvis ældre end tre måneder, skriver (!), hvis ikke, skriver " ".
+
+                System.out.println(counter + ". " + result.getSwimmer().getName() + ": " + result.getTime() + marker + "(opnået den: " + result.getDate() + ")");
+                counter++;
+            }
+        } else {
+            System.out.println("Der er ingen resultater for den angivne tid og aldersgruppe!");
+        }
     }
 
 // ===== COACH-MENU HJÆLPEMETODER ====
@@ -831,9 +840,7 @@ public class UserInterface {
 
             if (choice == 0) {
                 return null;
-            }
-
-            else if (choice >= 0 && choice <= disciplines.length) {
+            } else if (choice >= 0 && choice <= disciplines.length) {
                 return disciplines[choice - 1];
             }
 
@@ -908,6 +915,31 @@ public class UserInterface {
         long hundredths = duration.toMillisPart() / 10; // returnerer den del der er millisekunder
 
         return String.format("%02d:%02d.%02d", minutes, seconds, hundredths);
+    }
+
+    public AgeGroup selectAgeGroup() {
+        while (true) {
+            System.out.println("""
+                    \n=== Vælg hold ===
+                    1. Junior
+                    2. Senior
+                    0. Tilbage""");
+
+            int choice = readInt("Valg: ");
+
+            switch (choice) {
+                case 1 -> {
+                    return AgeGroup.JUNIOR;
+                }
+                case 2 -> {
+                    return AgeGroup.SENIOR;
+                }
+                case 0 -> {
+                    return null;
+                }
+                default -> System.out.println("Ugyldigt valg");
+            }
+        }
     }
 }
 
