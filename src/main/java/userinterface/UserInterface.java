@@ -688,7 +688,7 @@ public class UserInterface {
             for (TrainingResult result : topFive) {
                 String marker = controller.isResultOlderThanThreeMonths(result) ? " (!) " : " "; // Hvis ældre end tre måneder, skriver (!), hvis ikke, skriver " ".
 
-                System.out.println(counter + ". " + result.getSwimmer().getName() + ": " + result.getTime() + marker + "(opnået den: " + result.getDate() + ")");
+                System.out.println(counter + ". " + result.getSwimmer().getName() + ": " + formatDuration(result.getTime()) + marker + "(opnået den: " + result.getDate() + ")");
                 counter++;
             }
         } else {
