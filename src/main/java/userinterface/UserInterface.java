@@ -510,7 +510,9 @@ public class UserInterface {
             boolean paymentRegistered = controller.registerPayment(member);
 
             if (paymentRegistered) {
-                System.out.println("Betaling registreret.");
+                System.out.println("\n=== BETALING REGISTRERET ===");
+                System.out.println("Medlemsnummer: " + member.getMemberId());
+                System.out.println("Navn: " + member.getName());
             } else {
                 System.out.println("Betalingen er allerede registreret.");
             }
