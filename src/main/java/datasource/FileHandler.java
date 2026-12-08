@@ -118,7 +118,7 @@ public class FileHandler {
             }
 
             if (isCompetitive) {
-                return new CompetitiveSwimmer(name, dateOfBirth, memberId, isActive, isCompetitive, disciplines, 0);
+                return new CompetitiveSwimmer(name, dateOfBirth, memberId, isActive, isCompetitive, quotaPaid, disciplines, 0);
             } else {
                 return new Member(name, dateOfBirth, memberId, isActive, isCompetitive, quotaPaid);
             }

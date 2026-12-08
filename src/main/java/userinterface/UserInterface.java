@@ -491,7 +491,6 @@ public class UserInterface {
     }
 
     private void registerPayment() {
-
         int memberId = readInt("Indtast medlemsnummer: ");
 
         Member member = controller.findMemberById(memberId);
@@ -501,12 +500,16 @@ public class UserInterface {
             return;
         }
 
-        boolean paymentRegistered = controller.registerPayment(member);
+        try {
+            boolean paymentRegistered = controller.registerPayment(member);
 
-        if (paymentRegistered) {
-            System.out.println("Betaling registreret.");
-        } else {
-            System.out.println("Betalingen er allerede registreret.");
+            if (paymentRegistered) {
+                System.out.println("Betaling registreret.");
+            } else {
+                System.out.println("Betalingen er allerede registreret.");
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println("Fejl ved gemning af betaling.");
         }
     }
 

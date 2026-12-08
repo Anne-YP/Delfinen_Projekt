@@ -79,7 +79,7 @@ public class Controller {
         return memberAdministration.findMemberById(memberId);
     }
 
-    public boolean registerPayment(Member member) {
+    public boolean registerPayment(Member member) throws FileNotFoundException {
         return memberAdministration.registerPayment(member);
     }
 

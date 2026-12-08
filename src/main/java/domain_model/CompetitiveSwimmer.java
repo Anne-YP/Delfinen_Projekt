@@ -14,6 +14,13 @@ private ArrayList<Discipline> disciplines;
         this.disciplines = disciplines;
     }
 
+    public CompetitiveSwimmer(String name, LocalDate dateOfBirth, int memberId, boolean isActive,
+                              boolean isCompetitive, boolean quotaPaid, ArrayList<Discipline> disciplines,
+                              int trainingResult) {
+        super(name, dateOfBirth, memberId, isActive, isCompetitive, quotaPaid);
+        this.disciplines = disciplines;
+    }
+
     public ArrayList<Discipline> getDisciplines() {
         return disciplines;
     }
