@@ -126,4 +126,12 @@ public class Controller {
     public ArrayList<TrainingResult> findBestResultsForDiscipline(CompetitiveSwimmer swimmer) {
         return trainingAdministration.findBestResultsForDiscipline(swimmer);
     }
+
+    public ArrayList<TrainingResult> getTopFiveResults(Discipline discipline, AgeGroup agegroup) {
+        return trainingAdministration.getTopFiveResults(discipline, agegroup);
+    }
+
+    public boolean isResultOlderThanThreeMonths(TrainingResult result) {
+        return trainingAdministration.isResultOlderThanThreeMonths(result);
+    }
 }
