@@ -52,7 +52,6 @@ public class CompetitionAdministration {
     public ArrayList<CompetitionResult> getCompetitionResults(CompetitiveSwimmer swimmer) {
         ArrayList<CompetitionResult> swimmerResult = new ArrayList<>();
 
-        // Vi bruger klassens competitionResults-attribut, som indeholder ALLE registrerede stævneresultater
         for (CompetitionResult result : competitionResults) {
             if (result.getSwimmer().equals(swimmer)) {
                 swimmerResult.add(result);

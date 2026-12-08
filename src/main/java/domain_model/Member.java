@@ -14,8 +14,6 @@ public class Member {
     private AgeGroup ageGroup;
     private boolean quotaPaid;
 
-    // AgeGroup - Ved ikke lige hvordan den skal tilkendegives
-
     public Member(String name, LocalDate dateOfBirth, int memberId, boolean isActive, boolean isCompetitive) {
         this.name = name;
         this.dateOfBirth = dateOfBirth;
@@ -26,8 +24,6 @@ public class Member {
         this.quotaPaid = false;
     }
 
-        // Filehandler skal bruge følgende member-objekt for at kunne gemme om hvorvidt et member har betalt sit kontingent.
-        // Så for at Filehandler kan gemme om et medlem har betalt sit kontingent, skal den følgende bruges.
     public Member (String name, LocalDate dateOfBirth, int memberId, boolean isActive, boolean isCompetitive,
                    boolean quotaPaid) {
         this.name = name;
@@ -58,7 +54,6 @@ public class Member {
         if (dateOfBirth.isAfter(LocalDate.now())) {
             throw new IllegalArgumentException("Fødselsdatoen kan ikke ligge i fremtiden.");
         }
-        // HUSK AT ÆNDRE ALDERSGRÆNSEN TIL 120
         if (dateOfBirth.isBefore(LocalDate.now().minusYears(100))) {
             throw new IllegalArgumentException("Ugyldig alder.");
         }

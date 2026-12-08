@@ -24,7 +24,6 @@ public class FileHandler {
         this.skippedLineCount = 0;
     }
 
-
     // === Metode til at skrive TIL CSV filen ===
     public void saveMembers(ArrayList<Member> members) throws FileNotFoundException {
         try (PrintStream output = new PrintStream(fileName)) {
@@ -36,7 +35,6 @@ public class FileHandler {
         }
     }
 
-
     // === Metode til at omskrive objekt til CSV linje ===
     private String memberToCsvLine(Member member) {
         String name = member.getName();
@@ -45,24 +43,22 @@ public class FileHandler {
         String isActive = String.valueOf(member.isActive());
         String isCompetitive = String.valueOf(member.isCompetitive());
         String quotaPaid = String.valueOf(member.isQuotaPaid());
-        String disciplines = ""; // Starter tom, da ikke alle har discipliner.
+        String disciplines = "";
 
-        // Vi undersøger om medlemmet er konkurrencesvømmer
         if (member instanceof CompetitiveSwimmer swimmer) {
-            ArrayList<Discipline> swimmerDisciplines = swimmer.getDisciplines(); // Vi henter svømmerens discipliner
+            ArrayList<Discipline> swimmerDisciplines = swimmer.getDisciplines();
 
-            for (Discipline discipline : swimmerDisciplines) { // Vi gennemgår disciplinerne én ad gangen
-                disciplines += discipline.name() + ","; // Vi henter enum-navnene og tilføjer komma imellem
+            for (Discipline discipline : swimmerDisciplines) {
+                disciplines += discipline.name() + ",";
             }
 
             if (!disciplines.isEmpty()) {
-                disciplines = disciplines.substring(0, disciplines.length() - 1); // Vi fjerner det sidste overflødige komma
+                disciplines = disciplines.substring(0, disciplines.length() - 1);
             }
         }
 
         return String.join(";", name, dateOfBirth, memberId, isActive, isCompetitive, quotaPaid, disciplines);
     }
-
 
     // === Metode til at læse FRA CSV filen ===
     public ArrayList<Member> loadMembers() throws FileNotFoundException {
@@ -91,7 +87,6 @@ public class FileHandler {
         return members;
     }
 
-
     // === Metode til at konvertere en CSV-linje til et Member-objekt ===
     static Member parseMember(String line) {
         String[] fields = line.split(";", -1);
@@ -113,7 +108,7 @@ public class FileHandler {
                 String[] disciplineFields = fields[6].split(",");
 
                 for (String discipline : disciplineFields) {
-                    disciplines.add(Discipline.valueOf(discipline)); // Vi omdanner teksten til den tilsvarende enum-værdi og tilføjer den til listen
+                    disciplines.add(Discipline.valueOf(discipline));
                 }
             }
 
@@ -126,7 +121,6 @@ public class FileHandler {
             return null;
         }
     }
-
 
     // === Metode til at udskrive skippedLineCount (getter) ===
     public int getSkippedLineCount() {
@@ -145,12 +139,6 @@ public class FileHandler {
     }
 
     public String trainingToCSVLine(TrainingResult result) {
-       /*
-       Jeg vælger kun at gemme memberID og ikke navn osv.,
-       da de oplysninger allerede er gemt i members.csv og vi
-       gerne vil undgå at have samme oplysninger flere steder.
-        */
-
         String memberID = String.valueOf(result.getSwimmer().getMemberId());
         String discipline = result.getDiscipline().name();
         String time = String.valueOf(result.getTime().toMillis());
@@ -158,13 +146,6 @@ public class FileHandler {
 
         return String.join(";", memberID, discipline, time, date);
     }
-
-    /*
-    Metoden herunder skal have ArrayList<Member> som parameter,
-    da TrainingResult-konstruktøren forventer et CompetitiveSwimmer-objekt,
-    men når vi læser fra CSV-filen får vi kun medlemsnummeret og skal
-    derfor slå selve medlemmet op i medlemslisten.
-     */
 
     public ArrayList<TrainingResult> loadTrainingResults(ArrayList<Member> members) throws FileNotFoundException {
         ArrayList<TrainingResult> trainingResults = new ArrayList<>();
@@ -286,7 +267,6 @@ public class FileHandler {
             int ranking = Integer.parseInt(fields[4]);
             Duration time = Duration.ofMillis(Long.parseLong(fields[5]));
 
-            // Vi sikrer at medlemmet både findes og er konkurrencesvømmer:
             CompetitiveSwimmer swimmer = null;
 
             for (Member member : members) {
@@ -299,8 +279,6 @@ public class FileHandler {
                 return null;
             }
 
-            // Vi gennemløber listen af stævner og leder efter et stævne med samme navn og dato.
-            // Dette er vigtigt, da flere medlemmer kan have deltaget i samme stævne, og de alle skal referere til samme Competition-objekt.
             Competition competition = null;
 
             for (Competition exsitstingCompetition : competitions) {

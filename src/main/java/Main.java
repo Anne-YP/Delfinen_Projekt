@@ -28,7 +28,6 @@ public class Main {
 
         UserInterface ui = new UserInterface(controller);
 
-        // Viser menuen i UserInterface
         ui.showStartMenu();
     }
 }

@@ -22,9 +22,6 @@ public class Controller {
         this.competitionAdministration = competitionAdministration;
     }
 
-    public void startMenu() {
-    }
-
     public UserRole selectUserRole(int choice) {
         return switch (choice) {
             case 1 -> UserRole.CHAIRMAN;
@@ -35,7 +32,6 @@ public class Controller {
 
     }
 
-    // Add member()
     public void addMember(String name, LocalDate dateOfBirth, boolean isActive, boolean isCompetitive, ArrayList<Discipline> disciplines) throws FileNotFoundException {
         memberAdministration.addMember(name, dateOfBirth, isActive, isCompetitive, disciplines);
     }

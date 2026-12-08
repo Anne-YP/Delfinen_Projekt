@@ -11,7 +11,6 @@ public class MemberAdministration {
     private int nextMemberId;
     private FileHandler fileHandler;
 
-    //US3: Tildel medlemsnummer automatisk
     public MemberAdministration(FileHandler fileHandler) {
         members = new ArrayList<>();
         nextMemberId = 1000;
@@ -36,7 +35,6 @@ public class MemberAdministration {
     }
 
     public void loadMembers() {
-        // I tilfælde af at listen er tom, fx ved første opstart, skal programmet ikke gå ned.
         try {
             members = fileHandler.loadMembers();
         } catch (FileNotFoundException e) {
@@ -101,15 +99,3 @@ public class MemberAdministration {
         return null;
     }
 }
-
-
-/* METODER:
-1. Opret medlem (+ tildel medlemsform, hold og evt. disciplin)
-    1.5 Opret konkurrencesvømmer
-        1.75 Tildel træningstid og stævneresultat
-2. Rediger medlem
-3. Slet medlem
-4. Se medlemsoversigt
-5. Se medlems kontingent
-6. Registrer medlemsbetaling
- */

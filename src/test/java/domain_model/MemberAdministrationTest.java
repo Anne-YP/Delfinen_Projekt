@@ -179,7 +179,7 @@ class MemberAdministrationTest {
     }
 
     @Test
-    void tesRegisterPaymentFirstTime() {
+    void tesRegisterPaymentFirstTime() throws FileNotFoundException{
         // Arrange
         Member member = new Member("Mille", LocalDate.now().minusYears(20),
                 1000, true, false);
@@ -191,7 +191,7 @@ class MemberAdministrationTest {
     }
 
     @Test
-    void testRegisterPaymentAlreadyPaid() {
+    void testRegisterPaymentAlreadyPaid() throws FileNotFoundException{
         // Arrange
         Member member = new Member("Mille", LocalDate.now().minusYears(20),
                 1000, true, false);
