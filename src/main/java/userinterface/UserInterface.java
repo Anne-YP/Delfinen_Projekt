@@ -449,9 +449,15 @@ public class UserInterface {
 
     private void showTotalExpectedIncome() {
         int totalIncome = controller.calculateTotalExpectedIncome();
+        int totalPaid = controller.calculateTotalPaidQuota();
+        int remainingAmount = totalIncome - totalPaid;
 
         System.out.println("\n=== Forventet samlet kontingentindtægt ===");
         System.out.println("Samlet årlig kontingentindtægt: " + totalIncome + " kr.");
+
+        System.out.println("Allerede betalt: " + totalPaid + " kr.");
+
+        System.out.println("Mangler at blive betalt: " + remainingAmount + " kr.");
     }
 
     private void showMemberQuota() {
@@ -492,7 +498,6 @@ public class UserInterface {
     }
 
     private void registerPayment() {
-
         int memberId = readInt("Indtast medlemsnummer: ");
 
         Member member = controller.findMemberById(memberId);
@@ -502,12 +507,18 @@ public class UserInterface {
             return;
         }
 
-        boolean paymentRegistered = controller.registerPayment(member);
+        try {
+            boolean paymentRegistered = controller.registerPayment(member);
 
-        if (paymentRegistered) {
-            System.out.println("Betaling registreret.");
-        } else {
-            System.out.println("Betalingen er allerede registreret.");
+            if (paymentRegistered) {
+                System.out.println("\n=== BETALING REGISTRERET ===");
+                System.out.println("Medlemsnummer: " + member.getMemberId());
+                System.out.println("Navn: " + member.getName());
+            } else {
+                System.out.println("Betalingen er allerede registreret.");
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println("Fejl ved gemning af betaling.");
         }
     }
 

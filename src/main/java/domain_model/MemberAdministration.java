@@ -79,12 +79,14 @@ public class MemberAdministration {
         return true;
     }
 
-    public boolean registerPayment(Member member) {
+    public boolean registerPayment(Member member) throws FileNotFoundException {
         if(member.isQuotaPaid()) {
             return false;
         }
 
         member.setQuotaPaid(true);
+        fileHandler.saveMembers(members);
+
         return true;
     }
 

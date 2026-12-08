@@ -64,4 +64,17 @@ public class QuotaAdministration {
 
         return totalArrears;
     }
+
+    public int calculateTotalPaidQuota(ArrayList<Member> members) {
+
+        int totalPaid = 0;
+
+        for(Member member : members) {
+            if(member.isQuotaPaid()) {
+                totalPaid += calculateQuota(member);
+            }
+        }
+
+        return totalPaid;
+    }
 }

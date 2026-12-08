@@ -62,6 +62,10 @@ public class Controller {
         return quotaAdministration.calculateTotalExpectedIncome(memberAdministration.getMembers());
     }
 
+    public int calculateTotalPaidQuota() {
+        return quotaAdministration.calculateTotalPaidQuota(memberAdministration.getMembers());
+    }
+
     public ArrayList<Member> getMembersInArrears() {
         return quotaAdministration.getMembersInArrears(memberAdministration.getMembers());
     }
@@ -79,7 +83,7 @@ public class Controller {
         return memberAdministration.findMemberById(memberId);
     }
 
-    public boolean registerPayment(Member member) {
+    public boolean registerPayment(Member member) throws FileNotFoundException {
         return memberAdministration.registerPayment(member);
     }
 
