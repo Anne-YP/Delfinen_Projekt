@@ -68,7 +68,7 @@ public class UserInterface {
         System.out.println("\nProgrammet afsluttes. Farvel.");
     }
 
-    public int readInt(String prompt) {
+    private int readInt(String prompt) {
         while (true) {
             System.out.print(prompt);
             String input = scanner.nextLine().trim();
@@ -81,7 +81,7 @@ public class UserInterface {
         }
     }
 
-    public void chairmanMenu() {
+    private void chairmanMenu() {
         boolean running = true;
 
         while (running) {
@@ -105,7 +105,7 @@ public class UserInterface {
         }
     }
 
-    public void treasurerMenu() {
+    private void treasurerMenu() {
         boolean running = true;
         while (running) {
             System.out.println("\n=== KASSERER ADMINISTRATION ===");
@@ -128,7 +128,7 @@ public class UserInterface {
         }
     }
 
-    public void coachMenu() {
+    private void coachMenu() {
         boolean running = true;
         while (running) {
             System.out.println();
@@ -524,7 +524,7 @@ public class UserInterface {
 
     // ==== COACH-MENU METODER ====
 
-    public void showTrainingTeams(AgeGroup ageGroup) {
+    private void showTrainingTeams(AgeGroup ageGroup) {
         System.out.println("=================");
         System.out.println("= " + ageGroup + " holdet =");
         System.out.println("=================");
@@ -549,7 +549,7 @@ public class UserInterface {
         }
     }
 
-    public void selectTrainingTeam() {
+    private void selectTrainingTeam() {
         AgeGroup ageGroup = selectAgeGroup();
 
         if (ageGroup != null) {
@@ -559,7 +559,7 @@ public class UserInterface {
         }
     }
 
-    public void registerTrainingTime() {
+    private void registerTrainingTime() {
         CompetitiveSwimmer swimmer = selectCompetitiveSwimmer();
         if (swimmer == null) {
             return;
@@ -586,7 +586,7 @@ public class UserInterface {
         }
     }
 
-    public void registerCompetitionResult() {
+    private void registerCompetitionResult() {
         CompetitiveSwimmer swimmer = selectCompetitiveSwimmer();
         if (swimmer == null) {
             return;
@@ -635,7 +635,7 @@ public class UserInterface {
         }
     }
 
-    public void showCompetitiveSwimmerResults() {
+    private void showCompetitiveSwimmerResults() {
         CompetitiveSwimmer swimmer = selectCompetitiveSwimmer();
 
         if (swimmer == null) {
@@ -679,7 +679,7 @@ public class UserInterface {
         }
     }
 
-    public void showTopFiveInDisciplineForTeam() {
+    private void showTopFiveInDisciplineForTeam() {
         Discipline discipline = selectDiscipline();
         if (discipline == null) {
             return;
@@ -837,7 +837,7 @@ public class UserInterface {
     }
 
     // Vælger disciplin uafhængigt af svømmer
-    public Discipline selectDiscipline() {
+    private Discipline selectDiscipline() {
         Discipline[] disciplines = Discipline.values();
 
         while (true) {
@@ -929,7 +929,7 @@ public class UserInterface {
         return String.format("%02d:%02d.%02d", minutes, seconds, hundredths);
     }
 
-    public AgeGroup selectAgeGroup() {
+    private AgeGroup selectAgeGroup() {
         while (true) {
             System.out.println("""
                     \n=== Vælg hold ===
