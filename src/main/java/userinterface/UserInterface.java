@@ -407,6 +407,7 @@ public class UserInterface {
         }
         for (int i = 0; i < members.size(); i++) {
             System.out.println((i + 1) + ". " + members.get(i));
+            System.out.println("--------------------------");
         }
 
         int choice = 0;
